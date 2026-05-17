@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Aanbieding Blauwhoed — Van Forma-tekening naar verkoopklaar presentatiemateriaal</title>
+<style>
+  :root {
+    --ink: #1c2421;
+    --ink-soft: #4a5550;
+    --muted: #8a948e;
+    --line: #d9d3c7;
+    --paper: #f5f1ea;
+    --paper-warm: #ebe4d4;
+    --accent: #3e5a44;
+    --accent-dark: #2a3e2f;
+    --accent-soft: #e3ebd9;
+    --highlight: #c79a52;
+    --danger: #b14d3a;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-weight: 400;
+    color: var(--ink);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  h1 { font-size: 38pt; line-height: 1.05; }
+  h2 { font-size: 24pt; line-height: 1.15; margin-bottom: 0.4em; }
+  h3 { font-size: 14pt; line-height: 1.25; margin-bottom: 0.3em; }
+  h4 { font-size: 11pt; line-height: 1.3; margin-bottom: 0.2em; font-family: "Helvetica Neue", sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+
+  p { margin: 0 0 0.7em 0; }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 22mm 20mm 18mm 20mm;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  .page:last-child { page-break-after: auto; }
+
+  .page-footer {
+    position: absolute;
+    bottom: 10mm;
+    left: 20mm;
+    right: 20mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8pt;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 6px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .page-footer .brand { color: var(--accent); font-weight: 600; }
+
+  /* ───────── COVER ───────── */
+  .cover {
+    padding: 0;
+    background: var(--accent-dark);
+    color: #f5f1ea;
+    display: flex;
+    flex-direction: column;
+  }
+  .cover-hero {
+    flex: 1;
+    background-image: url('img/render-scene-02.png');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+  .cover-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(28,36,33,0.20) 0%, rgba(28,36,33,0.85) 100%);
+  }
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    padding: 24mm 22mm 18mm 22mm;
+    color: #f5f1ea;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .cover-tag {
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: rgba(245,241,234,0.85);
+    margin-bottom: 8mm;
+  }
+  .cover-tag::before {
+    content: "—";
+    margin-right: 10px;
+    color: var(--highlight);
+  }
+  .cover h1 {
+    color: #f5f1ea;
+    max-width: 150mm;
+  }
+  .cover-sub {
+    margin-top: 12mm;
+    font-size: 13pt;
+    line-height: 1.4;
+    max-width: 130mm;
+    color: rgba(245,241,234,0.92);
+    font-family: "Georgia", serif;
+    font-style: italic;
+  }
+  .cover-meta {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8mm;
+    padding-top: 14mm;
+    border-top: 1px solid rgba(245,241,234,0.25);
+  }
+  .cover-meta .label {
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: rgba(245,241,234,0.6);
+    margin-bottom: 2mm;
+  }
+  .cover-meta .value {
+    font-family: "Georgia", serif;
+    font-size: 12pt;
+    color: #f5f1ea;
+  }
+
+  /* ───────── TYPOGRAPHY HELPERS ───────── */
+  .eyebrow {
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 6mm;
+  }
+  .eyebrow::before {
+    content: "—";
+    margin-right: 10px;
+    color: var(--highlight);
+  }
+  .lead {
+    font-family: "Georgia", serif;
+    font-size: 13pt;
+    line-height: 1.45;
+    color: var(--ink);
+    max-width: 150mm;
+    margin-bottom: 6mm;
+  }
+  .small { font-size: 9pt; color: var(--ink-soft); }
+  .muted { color: var(--muted); }
+
+  /* ───────── LAYOUT BLOCKS ───────── */
+  .row { display: flex; gap: 8mm; }
+  .col { flex: 1; }
+
+  .divider {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 6mm 0;
+  }
+  .divider-thick {
+    height: 3px;
+    width: 30mm;
+    background: var(--highlight);
+    border: 0;
+    margin: 0 0 6mm 0;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ───────── COMPARISON ───────── */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 6mm;
+    align-items: center;
+    margin: 4mm 0;
+  }
+  .compare-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 1px 0 rgba(28,36,33,0.04);
+  }
+  .compare-card img {
+    width: 100%;
+    height: 60mm;
+    object-fit: cover;
+    display: block;
+  }
+  .compare-card .caption {
+    padding: 8px 12px;
+    font-size: 8.5pt;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+  }
+  .compare-card .caption strong { color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; font-size: 7.5pt; }
+  .compare-arrow {
+    font-family: "Georgia", serif;
+    font-size: 22pt;
+    color: var(--highlight);
+    text-align: center;
+  }
+
+  /* ───────── PHASE CARDS ───────── */
+  .phase {
+    display: grid;
+    grid-template-columns: 28mm 1fr 38mm;
+    gap: 6mm;
+    padding: 6mm 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .phase:last-child { border-bottom: 1px solid var(--line); }
+  .phase-num {
+    font-family: "Georgia", serif;
+    font-size: 30pt;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .phase-num small {
+    display: block;
+    font-family: "Helvetica Neue", sans-serif;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin-top: 4mm;
+  }
+  .phase-body h3 { margin-bottom: 2mm; }
+  .phase-body ul { margin: 2mm 0 0 16px; padding: 0; font-size: 9.5pt; color: var(--ink-soft); }
+  .phase-body li { margin-bottom: 1mm; }
+  .phase-meta {
+    text-align: right;
+    font-size: 9pt;
+  }
+  .phase-meta .price {
+    font-family: "Georgia", serif;
+    font-size: 16pt;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 2mm;
+  }
+  .phase-meta .duration {
+    font-size: 8.5pt;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ───────── PRICING TABLE ───────── */
+  table.pricing {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10pt;
+    margin-top: 4mm;
+  }
+  table.pricing th, table.pricing td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.pricing th {
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    font-weight: 600;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  table.pricing td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.pricing tr.total td {
+    border-top: 2px solid var(--ink);
+    border-bottom: none;
+    font-weight: 600;
+    font-size: 11pt;
+    padding-top: 12px;
+    color: var(--ink);
+  }
+  table.pricing tr.subtle td { color: var(--ink-soft); }
+
+  /* ───────── PLANNING GANTT ───────── */
+  .gantt {
+    margin-top: 4mm;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .gantt-header, .gantt-row {
+    display: grid;
+    grid-template-columns: 50mm repeat(8, 1fr);
+    border-bottom: 1px solid var(--line);
+  }
+  .gantt-row:last-child { border-bottom: 0; }
+  .gantt-header {
+    background: var(--paper-warm);
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .gantt-header > div, .gantt-row > div {
+    padding: 8px 10px;
+    border-right: 1px solid var(--line);
+  }
+  .gantt-header > div:last-child, .gantt-row > div:last-child { border-right: 0; }
+  .gantt-row .label {
+    font-size: 9.5pt;
+    color: var(--ink);
+    background: #fff;
+  }
+  .gantt-row .label small {
+    display: block;
+    font-size: 7.5pt;
+    color: var(--muted);
+    margin-top: 1mm;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .gantt-cell { position: relative; min-height: 14mm; background: #fff; }
+  .bar {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 7mm;
+    border-radius: 3px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 7.5pt;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+  .bar.alt { background: var(--highlight); color: #1c2421; }
+  .bar.soft { background: var(--accent-soft); color: var(--accent-dark); }
+  .bar.ongoing { background: repeating-linear-gradient(45deg, var(--accent), var(--accent) 4px, var(--accent-dark) 4px, var(--accent-dark) 8px); color: #fff; }
+
+  /* ───────── INFO BOXES ───────── */
+  .callout {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 6mm 7mm;
+    margin: 4mm 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .callout h4 { color: var(--accent-dark); margin-bottom: 2mm; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 5mm;
+  }
+  .feature {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 6mm;
+    border-radius: 4px;
+  }
+  .feature h4 { margin-bottom: 2mm; color: var(--accent); }
+  .feature p { font-size: 9.5pt; color: var(--ink-soft); margin: 0; }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4mm;
+    margin-top: 3mm;
+  }
+  .swatch {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 4mm 5mm;
+    font-size: 9pt;
+  }
+  .swatch .dot-row { display: flex; gap: 3px; margin-bottom: 2mm; }
+  .swatch .dot { width: 10px; height: 10px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.05); }
+  .swatch h4 { font-family: "Helvetica Neue", sans-serif; text-transform: none; letter-spacing: 0; font-size: 10pt; color: var(--ink); margin-bottom: 1mm; font-weight: 600; }
+  .swatch p { font-size: 8.5pt; margin: 0; color: var(--muted); }
+
+  /* ───────── COVER & SECTION TITLES ───────── */
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6mm;
+  }
+  .section-head .num {
+    font-family: "Georgia", serif;
+    font-size: 9pt;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  ul.clean { padding-left: 18px; margin: 0; }
+  ul.clean li { margin-bottom: 2mm; color: var(--ink-soft); font-size: 10pt; }
+
+  .img-full {
+    width: 100%;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    display: block;
+  }
+
+  .imgcap {
+    font-size: 8.5pt;
+    color: var(--muted);
+    margin-top: 3mm;
+    font-style: italic;
+  }
+
+  /* ───────── DELIVERABLES PAGE ───────── */
+  .deliverable {
+    border-top: 1px solid var(--line);
+    padding: 4mm 0;
+    display: grid;
+    grid-template-columns: 14mm 1fr;
+    gap: 4mm;
+  }
+  .deliverable:last-child { border-bottom: 1px solid var(--line); }
+  .deliverable .icon {
+    font-family: "Georgia", serif;
+    font-size: 18pt;
+    color: var(--highlight);
+    line-height: 1;
+  }
+  .deliverable h3 { font-size: 12pt; margin-bottom: 1mm; }
+  .deliverable p { font-size: 9.5pt; color: var(--ink-soft); margin: 0; }
+
+  /* ───────── CLOSING ───────── */
+  .closing-card {
+    background: var(--accent-dark);
+    color: #f5f1ea;
+    border-radius: 4px;
+    padding: 12mm 14mm;
+    margin-top: 6mm;
+  }
+  .closing-card h3 { color: #f5f1ea; font-size: 18pt; margin-bottom: 3mm; }
+  .closing-card p { color: rgba(245,241,234,0.85); margin: 0; }
+  .closing-card .contact {
+    margin-top: 8mm;
+    padding-top: 6mm;
+    border-top: 1px solid rgba(245,241,234,0.25);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6mm;
+    font-size: 10pt;
+  }
+  .closing-card .contact .label {
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: rgba(245,241,234,0.55);
+    margin-bottom: 1mm;
+  }
+  .closing-card .contact .value {
+    font-family: "Georgia", serif;
+    font-size: 12pt;
+    color: #f5f1ea;
+  }
+  .highlight-text { color: var(--highlight); }
+</style>
+</head>
+<body>
+
+<!-- ═════════════════════════════════════════════ -->
+<!-- COVER                                          -->
+<!-- ═════════════════════════════════════════════ -->
+<section class="page cover">
+  <div class="cover-hero"></div>
+  <div class="cover-content" style="position:absolute; inset:0;">
+    <div class="cover-tag">Aanbieding • AI Group voor Blauwhoed</div>
+    <h1>Van Forma-tekening naar verkoopklaar presentatiemateriaal&nbsp;— in dagen, niet maanden.</h1>
+    <div class="cover-sub">
+      Een AI-gedreven werkwijze waarmee Blauwhoed&nbsp;projectontwerpen vanuit Autodesk&nbsp;Forma in één&nbsp;workflow omzet naar sfeerbeelden, plattegronden, brochures, presentaties en projectwebsites&nbsp;— op maat per&nbsp;doelgroep, bouwstijl en sfeer.
+    </div>
+    <div class="cover-meta">
+      <div>
+        <div class="label">Aangeboden aan</div>
+        <div class="value">Blauwhoed</div>
+      </div>
+      <div>
+        <div class="label">Aangeboden door</div>
+        <div class="value">AI Group</div>
+      </div>
+      <div>
+        <div class="label">Datum</div>
+        <div class="value">16 mei 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════ -->
+<!-- PAGINA 1 — Inleiding                          -->
+<!-- ═════════════════════════════════════════════ -->
+<section class="page">
+  <div class="section-head">
+    <div class="eyebrow">Inleiding</div>
+    <div class="num">01 / 09</div>
+  </div>
+  <hr class="divider-thick">
+
+  <h2>De vraag van Blauwhoed</h2>
+  <p class="lead">
+    Hoe kunnen we de tekeningen die jullie in Autodesk&nbsp;Forma maken sneller én aantrekkelijker omzetten naar presentatiemateriaal waarmee jullie projecten verkopen — voor verschillende doelgroepen, in verschillende sferen en bouwstijlen, zonder dat elk project opnieuw een lang traject met visualisatie­bureaus moet doorlopen?
+  </p>
+
+  <p>
+    De input is er al: massa­studies, plattegronden, programma's en context­tekeningen komen kant‑en‑klaar uit Forma. Wat ontbreekt, is een werkwijze die deze data omzet naar verkoopbrochures, interne en externe presentaties en project­websites — visueel sterk, snel iteratief, en consistent in tone of voice.
+  </p>
+
+  <h4 style="margin-top:8mm;">Onze propositie in één zin</h4>
+  <p>
+    Wij combineren onze visualisatie‑ en AI‑expertise met jullie domein­kennis tot één werkwijze die Forma‑output binnen <strong>enkele dagen</strong> omzet naar projectmateriaal op brochure‑, presentatie‑ en webniveau — en die jullie zelf bedienen.
+  </p>
+
+  <div class="callout">
+    <h4>Belangrijk uitgangspunt</h4>
+    <p>Dit is geen "AI levert het wel". Het is een traject waarin we eerst sámen met jullie medewerkers vaststellen hoe het proces er nu uitziet, welke input en output jullie willen, en wat "extreem goed" betekent voor Blauwhoed. Pas daarna bouwen we de pilot. Het eindresultaat is een tool die past bij jullie merk, jullie workflow en jullie projecten — niet andersom.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="grid-3">
+    <div class="feature">
+      <h4>Snelheid</h4>
+      <p>Sfeerbeelden binnen minuten in plaats van weken. Iteraties met opdrachtgevers en intern in dezelfde sessie afhandelbaar.</p>
+    </div>
+    <div class="feature">
+      <h4>Variatie</h4>
+      <p>Eén ontwerp, meerdere sferen, doelgroepen en bouwstijlen — bijvoorbeeld jonge gezinnen versus senioren — uit dezelfde Forma‑bron.</p>
+    </div>
+    <div class="feature">
+      <h4>Consistentie</h4>
+      <p>Brochure, presentatie en website werken vanuit één&nbsp;centraal projectmodel met dezelfde sfeerbeelden en huisstijl.</p>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="brand">AI Group&nbsp;× Blauwhoed</span>
+    <span>Aanbieding — 16 mei 2026</span>
+    <span>01</span>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════ -->
+<!-- PAGINA 2 — De oplossing visueel               -->
+<!-- ═════════════════════════════════════════════ -->
+<section class="page">
+  <div class="section-head">
+    <div class="eyebrow">Van tekening naar sfeerbeeld</div>
+    <div class="num">02 / 09</div>
+  </div>
+  <hr class="divider-thick">
+
+  <h2>De vertaling die wij maken</h2>
+  <p class="lead">
+    Een Forma‑tekening is rijk aan informatie — massa, programma, oriëntatie, groen, parkeren — maar zegt een potentiële koper of investeerder weinig. Wij houden die informatie volledig intact en voegen er sfeer, materialisatie, licht en menselijke schaal aan toe. Hieronder een echt voorbeeld uit het door ons gebouwde prototype op basis van <em>"Buiten Gewoon Wijk"</em>.
+  </p>
+
+  <div class="compare">
+    <div class="compare-card">
+      <img src="img/forma-functies.png" alt="Forma functietekening">
+      <div class="caption"><strong>Input&nbsp;— Forma</strong><span class="muted">Functies & programma</span></div>
+    </div>
+    <div class="compare-arrow">→</div>
+    <div class="compare-card">
+      <img src="img/render-scene-02.png" alt="AI gegenereerd sfeerbeeld ochtendnevel">
+      <div class="caption"><strong>Output&nbsp;— Sfeerbeeld</strong><span class="muted">Ochtendnevel boven de wijk</span></div>
+    </div>
+  </div>
+
+  <div class="compare">
+    <div class="compare-card">
+      <img src="img/forma-woningtypes.png" alt="Forma woningtypes massastudie">
+      <div class="caption"><strong>Input&nbsp;— Forma</strong><span class="muted">Massastudie woningtypes</span></div>
+    </div>
+    <div class="compare-arrow">→</div>
+    <div class="compare-card">
+      <img src="img/render-scene-04.png" alt="AI gegenereerd sfeerbeeld vader en dochter">
+      <div class="caption"><strong>Output&nbsp;— Sfeerbeeld</strong><span class="muted">Bewoners op de binnenring</span></div>
+    </div>
+  </div>
+
+  <div class="imgcap">Dezelfde Forma‑bron, twee verschillende verhalen. De sfeer, doelgroep, jaargetijde en dagdeel zijn keuzes die jullie in de tool maken — niet keuzes die maanden van tevoren worden vastgelegd.</div>
+
+  <div class="page-footer">
+    <span class="brand">AI Group&nbsp;× Blauwhoed</span>
+    <span>Aanbieding — 16 mei 2026</span>
+    <span>02</span>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════ -->
+<!-- PAGINA 3 — Sferen, doelgroepen, output         -->
+<!-- ═════════════════════════════════════════════ -->
+<section class="page">
+  <div class="section-head">
+    <div class="eyebrow">Eén project, meerdere verhalen</div>
+    <div class="num">03 / 09</div>
+  </div>
+  <hr class="divider-thick">
+
+  <h2>Sferen, doelgroepen en bouwstijlen — naar wens</h2>
+  <p>
+    Per project legt Blauwhoed vast welke <strong>sferen</strong>, <strong>doelgroepen</strong> en <strong>bouwstijlen</strong> relevant zijn. Een wijk kan tegelijkertijd vermarkt worden als "Jonge Gezinnen, Natuurliefhebbers" én als "Senioren, Comfort & Zorg" — met passende beeldtaal, materialen en menselijke aanwezigheid.
+  </p>
+
+  <h4 style="margin-top:6mm;">Voorbeeld‑stijlen uit het prototype</h4>
+  <div class="swatch-grid">
+    <div class="swatch">
+      <div class="dot-row">
+        <span class="dot" style="background:#7a9268"></span>
+        <span class="dot" style="background:#c79a52"></span>
+        <span class="dot" style="background:#3e5a44"></span>
+        <span class="dot" style="background:#ebe4d4"></span>
+      </div>
+      <h4>Groene Familiewijk</h4>
+      <p>Warme natuur, kinderspel, gemeenschappelijke pluktuinen — ideaal voor gezinnen.</p>
+    </div>
+    <div class="swatch">
+      <div class="dot-row">
+        <span class="dot" style="background:#bf6b3b"></span>
+        <span class="dot" style="background:#e8d4a8"></span>
+        <span class="dot" style="background:#5d4434"></span>
+        <span class="dot" style="background:#f5efe2"></span>
+      </div>
+      <h4>Jonge Wijk</h4>
+      <p>Levendig, sociaal, kleurrijke ontmoetings­plekken voor starters en jonge professionals.</p>
+    </div>
+    <div class="swatch">
+      <div class="dot-row">
+        <span class="dot" style="background:#a8b5b0"></span>
+        <span class="dot" style="background:#7c8b87"></span>
+        <span class="dot" style="background:#3a4a45"></span>
+        <span class="dot" style="background:#dde2dd"></span>
+      </div>
+      <h4>Wijk voor Senioren</h4>
+      <p>Rustig, comfortabel, met aandacht voor toegankelijkheid en gemeenschap.</p>
+    </div>
+    <div class="swatch">
+      <div class="dot-row">
+        <span class="dot" style="background:#2c3e50"></span>
+        <span class="dot" style="background:#5b6b7e"></span>
+        <span class="dot" style="background:#c0c8d0"></span>
+        <span class="dot" style="background:#f0f2f4"></span>
+      </div>
+      <h4>Moderne Stadswijk</h4>
+      <p>Strakke architectuur, stedelijk klimaat, hoogwaardige materialisatie.</p>
+    </div>
+    <div class="swatch">
+      <div class="dot-row">
+        <span class="dot" style="background:#8a6f3b"></span>
+        <span class="dot" style="background:#c2a368"></span>
+        <span class="dot" style="background:#6e8b4c"></span>
+        <span class="dot" style="background:#ede4cc"></span>
+      </div>
+      <h4>Landelijk Wonen</h4>
+      <p>Open landschap, agrarische omgeving, kappen en hout als beeld­bepalend element.</p>
+    </div>
+    <div class="swatch">
+      <div class="dot-row">
+        <span class="dot" style="background:#4a6b3a"></span>
+        <span class="dot" style="background:#92a86f"></span>
+        <span class="dot" style="background:#d4c47a"></span>
+        <span class="dot" style="background:#e8e3d0"></span>
+      </div>
+      <h4>Duurzaam & Biodivers</h4>
+      <p>Bloemrijk grasland, energie­concept zichtbaar, natuur­inclusief bouwen.</p>
+    </div>
+  </div>
+
+  <h4 style="margin-top:8mm;">En vier outputs vanuit één bron</h4>
+  <div class="grid-2">
+    <div class="feature">
+      <h4>Studio</h4>
+      <p>De interne werkomgeving waarin jullie sfeerbeelden, plattegronden en interieurs genereren en kiezen. Real‑time iteraties met collega's of opdrachtgevers.</p>
+    </div>
+    <div class="feature">
+      <h4>Verkoopbrochure</h4>
+      <p>Print‑klare PDF op huisstijl, met geselecteerde sfeerbeelden, plattegronden, programma's en verhaal per doelgroep.</p>
+    </div>
+    <div class="feature">
+      <h4>Presentatie</h4>
+      <p>Slidedeck‑variant voor interne pitches en externe presentaties (gemeente, beleggers, samenwerkings­partners).</p>
+    </div>
+    <div class="feature">
+      <h4>Projectwebsite</h4>
+      <p>Stand‑alone projectsite met de geselecteerde sfeerbeelden, inschrijfformulier en koppelingen naar CRM / verkoopsysteem.</p>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="brand">AI Group&nbsp;× Blauwhoed</span>
+    <span>Aanbieding — 16 mei 2026</span>
+    <span>03</span>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════ -->
+<!-- PAGINA 4 — Werkende tool                       -->
+<!-- ═════════════════════════════════════════════ -->
+<section class="page">
+  <div class="section-head">
+    <div class="eyebrow">Geen praatje — een werkend prototype</div>
+    <div class="num">04 / 09</div>
+  </div>
+  <hr class="divider-thick">
+
+  <h2>Wat we al hebben staan</h2>
+  <p class="lead">
+    Wij beginnen dit traject niet met een leeg vel. Voor de fictieve case <em>"Buiten Gewoon Wijk"</em> hebben we de hele keten — van Forma‑input tot brochure, presentatie en website — al werkend opgeleverd. De pilot voor Blauwhoed bouwt op dit fundament; we maken hem alleen passend voor Blauwhoeds projecten, merk en proces.
+  </p>
+
+  <img src="img/studio-screenshot.png" alt="Screenshot van het Blauwhoed visualizer prototype — Studio met sfeerimpressies" class="img-full">
+  <div class="imgcap">De Studio in het prototype: links de generators (sfeerimpressies, plattegronden, interieurs) en outputs (brochure, website, presentatie), in het midden het actieve sfeerbeeld, rechts de doelgroep‑ en sfeerselectie. Alles werkt vandaag.</div>
+
+  <div class="grid-3" style="margin-top:6mm;">
+    <div class="feature">
+      <h4>Forma‑integratie</h4>
+      <p>Direct werken met de export uit Autodesk Forma — geen tussenstap via externe modelleurs.</p>
+    </div>
+    <div class="feature">
+      <h4>Zes scenes per project</h4>
+      <p>Van vogelvlucht tot menselijke schaal in de pluktuin — per project een set die het verhaal volledig vertelt.</p>
+    </div>
+    <div class="feature">
+      <h4>Eén project­model</h4>
+      <p>Verandert het programma in Forma? De brochure, website en presentatie volgen automatisch.</p>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="brand">AI Group&nbsp;× Blauwhoed</span>
+    <span>Aanbieding — 16 mei 2026</span>
+    <span>04</span>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════ -->
+<!-- PAGINA 5 — Aanpak in fasen                     -->
+<!-- ═════════════════════════════════════════════ -->
+<section class="page">
+  <div class="section-head">
+    <div class="eyebrow">Onze aanpak</div>
+    <div class="num">05 / 09</div>
+  </div>
+  <hr class="divider-thick">
+
+  <h2>In vier fasen naar volledige implementatie</h2>
+  <p>
+    Geen big‑bang traject. We bouwen in vier fasen op, met na elke fase een duidelijk go/no‑go moment voor Blauwhoed. U committeert zich pas aan de volgende fase als de huidige bewezen waarde heeft opgeleverd.
+  </p>
+
+  <div class="phase">
+    <div class="phase-num">01<small>Discovery</small></div>
+    <div class="phase-body">
+      <h3>Analyse & Discovery</h3>
+      <p class="small">We brengen samen met jullie medewerkers (verkoop, marketing, ontwikkeling, communicatie) in kaart hoe het huidige proces van Forma‑tekening naar verkoopmateriaal verloopt, waar de pijn zit en wat de gewenste output is.</p>
+      <ul>
+        <li>Werksessies met sleutel­medewerkers uit minimaal drie&nbsp;disciplines</li>
+        <li>Inventarisatie input (Forma‑exports, huisstijl, content‑bronnen) en output­wensen per doelgroep</li>
+        <li>Definitie van succes­criteria voor de pilot</li>
+        <li>Detail‑plan voor Fase 2 met afgestemde projectkeuze</li>
+      </ul>
+    </div>
+    <div class="phase-meta">
+      <div class="price">€&nbsp;7.500</div>
+      <div class="duration">2 weken</div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-num">02<small>Pilot</small></div>
+    <div class="phase-body">
+      <h3>Pilot op één Blauwhoed‑project</h3>
+      <p class="small">We kiezen samen één lopend of recent project en bouwen daarop de complete keten — van Forma‑input tot brochure, presentatie en project­website. Iteratief, met jullie medewerkers aan tafel.</p>
+      <ul>
+        <li>Sfeerbeelden, plattegronden en interieurs op basis van de Forma‑tekeningen van het pilot­project</li>
+        <li>Keuze uit min. 3 sferen / doelgroepen op huisstijl van Blauwhoed</li>
+        <li>Drie eindproducten: verkoopbrochure (PDF), interne&nbsp;+ externe presentatie, project­website</li>
+        <li>Training van twee medewerkers om zelf te kunnen iteren</li>
+        <li>Evaluatie en go/no‑go beslismoment</li>
+      </ul>
+    </div>
+    <div class="phase-meta">
+      <div class="price">€&nbsp;22.500</div>
+      <div class="duration">5 weken</div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-num">03<small>Schaalfase</small></div>
+    <div class="phase-body">
+      <h3>Schaal naar de portefeuille</h3>
+      <p class="small">Pilot uitbreiden tot generieke werkwijze voor Blauwhoeds projecten­portefeuille — inclusief eventuele koppelingen met bestaande systemen (CRM, DAM, CMS).</p>
+      <ul>
+        <li>Project­templates voor de meest voorkomende project­typen (appartementen, grondgebonden, gemengd)</li>
+        <li>Huisstijl‑bibliotheek en sfeer‑presets toepasbaar over alle projecten</li>
+        <li>Integraties met Blauwhoed‑systemen (single sign‑on, CMS, CRM, sales‑funnel)</li>
+        <li>Werkwijze‑documentatie en train‑de‑trainer voor projectleiders</li>
+      </ul>
+    </div>
+    <div class="phase-meta">
+      <div class="price">€&nbsp;45.000</div>
+      <div class="duration">12 weken</div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-num">04<small>Roll‑out</small></div>
+    <div class="phase-body">
+      <h3>Volledige implementatie & overdracht</h3>
+      <p class="small">Productie‑rijp maken, organisatie­breed uitrollen, beheer­processen inrichten en kennis borgen bij Blauwhoed.</p>
+      <ul>
+        <li>Productie‑omgeving op Blauwhoed‑infrastructuur of in onze beheerde cloud</li>
+        <li>Onboarding van alle relevante teams (verkoop, marketing, ontwikkeling, communicatie)</li>
+        <li>Service Level Agreement & beheer­overdracht</li>
+        <li>Roadmap voor doorontwikkeling jaar&nbsp;1</li>
+      </ul>
+    </div>
+    <div class="phase-meta">
+      <div class="price">€&nbsp;15.000</div>
+      <div class="duration">4 weken</div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="brand">AI Group&nbsp;× Blauwhoed</span>
+    <span>Aanbieding — 16 mei 2026</span>
+    <span>05</span>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════ -->
+<!-- PAGINA 6 — Investering                         -->
+<!-- ═════════════════════════════════════════════ -->
+<section class="page">
+  <div class="section-head">
+    <div class="eyebrow">Investering</div>
+    <div class="num">06 / 09</div>
+  </div>
+  <hr class="divider-thick">
+
+  <h2>Investering per fase</h2>
+  <p>Alle bedragen zijn vaste prijzen, exclusief BTW. Reis‑ en verblijfkosten worden niet apart doorbelast. Eventuele third‑party licenties (GPU‑/API‑kosten, hosting) zijn vanaf Fase&nbsp;2 in het maandbedrag opgenomen.</p>
+
+  <table class="pricing">
+    <thead>
+      <tr>
+        <th>Fase</th>
+        <th>Doorlooptijd</th>
+        <th>Resultaat</th>
+        <th class="num">Investering</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>01</strong>&nbsp;&nbsp;Analyse &amp; Discovery</td>
+        <td>2 weken</td>
+        <td>Gedragen plan voor pilot + succes­criteria</td>
+        <td class="num">€&nbsp;7.500</td>
+      </tr>
+      <tr>
+        <td><strong>02</strong>&nbsp;&nbsp;Pilot op één project</td>
+        <td>5 weken</td>
+        <td>Werkende keten + brochure, presentatie, website</td>
+        <td class="num">€&nbsp;22.500</td>
+      </tr>
+      <tr>
+        <td><strong>03</strong>&nbsp;&nbsp;Schaal naar portefeuille</td>
+        <td>12 weken</td>
+        <td>Templates, integraties, organisatie­brede werkwijze</td>
+        <td class="num">€&nbsp;45.000</td>
+      </tr>
+      <tr>
+        <td><strong>04</strong>&nbsp;&nbsp;Volledige implementatie</td>
+        <td>4 weken</td>
+        <td>Productie‑omgeving, onboarding, SLA, roadmap</td>
+        <td class="num">€&nbsp;15.000</td>
+      </tr>
+      <tr class="total">
+        <td>Totaal eenmalig — fasen 1 t/m 4</td>
+        <td>≈ 23 weken</td>
+        <td></td>
+        <td class="num">€&nbsp;90.000</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="small muted" style="margin-top:3mm;">Optioneel kunt u na Fase&nbsp;2 (pilot) heroverwegen of het werkwijze‑traject doorgezet wordt; Fasen&nbsp;3 en&nbsp;4 zijn geen verplichting.</p>
+
+  <h2 style="margin-top:10mm;">Maandelijkse beheerkosten</h2>
+  <p>Vanaf de pilotfase draait de oplossing in een door ons beheerde omgeving. De maandprijs is volledig inclusief: GPU‑/AI‑kosten, hosting, monitoring, updates, support en een vast aantal iteratie‑uren per maand.</p>
+
+  <table class="pricing">
+    <thead>
+      <tr>
+        <th>Pakket</th>
+        <th>Projecten / mnd</th>
+        <th>Iteratie‑uren</th>
+        <th>Support</th>
+        <th class="num">Per maand</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="subtle">
+        <td><strong>Starter</strong></td>
+        <td>tot 2 actieve projecten</td>
+        <td>4 uur</td>
+        <td>Werkdagen, &lt;&nbsp;1 werkdag respons</td>
+        <td class="num">€&nbsp;1.950</td>
+      </tr>
+      <tr>
+        <td><strong>Standaard</strong>&nbsp;&nbsp;<span class="pill">Aanbevolen</span></td>
+        <td>tot 6 actieve projecten</td>
+        <td>12 uur</td>
+        <td>Werkdagen, &lt;&nbsp;4 uur respons + 1× kwartaalreview</td>
+        <td class="num">€&nbsp;3.250</td>
+      </tr>
+      <tr class="subtle">
+        <td><strong>Enterprise</strong></td>
+        <td>onbeperkt</td>
+        <td>24 uur</td>
+        <td>Toegewijde&nbsp;PM + maandelijkse roadmap‑sessie</td>
+        <td class="num">€&nbsp;4.950</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout" style="margin-top:8mm;">
+    <h4>Wat zit er in het maandbedrag?</h4>
+    <p>Alle infrastructuur (GPU‑capaciteit, hosting, opslag van projecten en assets), beveiligings­updates, model‑updates wanneer er betere AI‑modellen beschikbaar komen, ondersteuning van eindgebruikers en een vast aantal iteratie‑uren per maand voor nieuwe sferen, tekstaanpassingen, brochure‑updates of nieuwe projecten. Boven dat aantal werken we met een vast uurtarief van €&nbsp;135.</p>
+  </div>
+
+  <div class="page-footer">
+    <span class="brand">AI Group&nbsp;× Blauwhoed</span>
+    <span>Aanbieding — 16 mei 2026</span>
+    <span>06</span>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════ -->
+<!-- PAGINA 7 — Planning                            -->
+<!-- ═════════════════════════════════════════════ -->
+<section class="page">
+  <div class="section-head">
+    <div class="eyebrow">Planning</div>
+    <div class="num">07 / 09</div>
+  </div>
+  <hr class="divider-thick">
+
+  <h2>Planning op hoofdlijnen</h2>
+  <p>
+    Bij start in <strong>juni 2026</strong> ziet de doorlooptijd er als volgt uit. Na elke fase volgt een evaluatie- en go/no‑go moment. Beheer start zodra de pilot live is — dus al tijdens Fase&nbsp;2.
+  </p>
+
+  <div class="gantt">
+    <div class="gantt-header">
+      <div>Fase</div>
+      <div>Jun&nbsp;'26</div>
+      <div>Jul&nbsp;'26</div>
+      <div>Aug&nbsp;'26</div>
+      <div>Sep&nbsp;'26</div>
+      <div>Okt&nbsp;'26</div>
+      <div>Nov&nbsp;'26</div>
+      <div>Dec&nbsp;'26</div>
+      <div>2027&nbsp;→</div>
+    </div>
+    <div class="gantt-row">
+      <div class="label">01 — Analyse &amp; Discovery<small>2 weken</small></div>
+      <div class="gantt-cell"><div class="bar" style="left:6%; width:62%;">Werksessies + plan</div></div>
+      <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="label">02 — Pilot één project<small>5 weken</small></div>
+      <div class="gantt-cell"><div class="bar" style="left:75%; width:25%;">Start</div></div>
+      <div class="gantt-cell"><div class="bar" style="left:0; width:100%;">Bouw &amp; iteratie</div></div>
+      <div class="gantt-cell"><div class="bar alt" style="left:0; width:35%;">Demo</div></div>
+      <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="label">03 — Schaal portefeuille<small>12 weken</small></div>
+      <div class="gantt-cell"></div><div class="gantt-cell"></div>
+      <div class="gantt-cell"><div class="bar" style="left:45%; width:55%;">Templates</div></div>
+      <div class="gantt-cell"><div class="bar" style="left:0; width:100%;">Integraties</div></div>
+      <div class="gantt-cell"><div class="bar" style="left:0; width:100%;">Bibliotheek</div></div>
+      <div class="gantt-cell"><div class="bar alt" style="left:0; width:55%;">Train‑de‑trainer</div></div>
+      <div class="gantt-cell"></div><div class="gantt-cell"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="label">04 — Volledige implementatie<small>4 weken</small></div>
+      <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+      <div class="gantt-cell"><div class="bar" style="left:60%; width:40%;">Productie</div></div>
+      <div class="gantt-cell"><div class="bar" style="left:0; width:80%;">Onboarding + SLA</div></div>
+      <div class="gantt-cell"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="label">Beheer &amp; doorontwikkeling<small>doorlopend</small></div>
+      <div class="gantt-cell"></div>
+      <div class="gantt-cell"><div class="bar soft" style="left:50%; width:50%;">Beheer pilot</div></div>
+      <div class="gantt-cell"><div class="bar soft" style="left:0; width:100%;"></div></div>
+      <div class="gantt-cell"><div class="bar soft" style="left:0; width:100%;"></div></div>
+      <div class="gantt-cell"><div class="bar soft" style="left:0; width:100%;"></div></div>
+      <div class="gantt-cell"><div class="bar soft" style="left:0; width:100%;"></div></div>
+      <div class="gantt-cell"><div class="bar soft" style="left:0; width:100%;"></div></div>
+      <div class="gantt-cell"><div class="bar ongoing" style="left:0; width:100%;">doorlopend</div></div>
+    </div>
+  </div>
+
+  <h4 style="margin-top:8mm;">Go/No‑Go moments</h4>
+  <ul class="clean">
+    <li><strong>Half juni 2026</strong>&nbsp;— oplevering Fase 1: discovery‑rapport + pilot‑plan. Beslismoment over pilot.</li>
+    <li><strong>Half augustus 2026</strong>&nbsp;— oplevering Fase 2: werkende keten + brochure/presentatie/website voor het pilot­project. Beslismoment over uitrol.</li>
+    <li><strong>Eind november 2026</strong>&nbsp;— oplevering Fase 3: templates, integraties en organisatie­brede werkwijze. Beslismoment over volledige roll‑out.</li>
+    <li><strong>Eind december 2026</strong>&nbsp;— oplevering Fase 4 + start regulier beheer.</li>
+  </ul>
+
+  <div class="page-footer">
+    <span class="brand">AI Group&nbsp;× Blauwhoed</span>
+    <span>Aanbieding — 16 mei 2026</span>
+    <span>07</span>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════ -->
+<!-- PAGINA 8 — Wat krijgt Blauwhoed                -->
+<!-- ═════════════════════════════════════════════ -->
+<section class="page">
+  <div class="section-head">
+    <div class="eyebrow">Concreet</div>
+    <div class="num">08 / 09</div>
+  </div>
+  <hr class="divider-thick">
+
+  <h2>Wat krijgt Blauwhoed in handen?</h2>
+  <p>De optelsom van de eenmalige fasen en het reguliere beheer levert Blauwhoed het volgende op:</p>
+
+  <div class="deliverable">
+    <div class="icon">◆</div>
+    <div>
+      <h3>Eén centrale Studio voor projectvisualisatie</h3>
+      <p>Een door ons gehoste applicatie waarin Blauwhoed‑medewerkers per project sfeerbeelden, plattegronden en interieurs genereren — gestart vanuit Autodesk Forma‑exports, eindigend in brochure, presentatie en projectsite.</p>
+    </div>
+  </div>
+
+  <div class="deliverable">
+    <div class="icon">◆</div>
+    <div>
+      <h3>Project­templates voor de meest voorkomende portefeuille­onderdelen</h3>
+      <p>Voorgeconfigureerde sjablonen voor appartementen, grond­gebonden, gemengd en gebieds­ontwikkelingen — inclusief sfeer­presets per doelgroep.</p>
+    </div>
+  </div>
+
+  <div class="deliverable">
+    <div class="icon">◆</div>
+    <div>
+      <h3>Volledige Blauwhoed‑huisstijl­integratie</h3>
+      <p>Typografie, kleurpaletten, beeldtaal en tone of voice zijn vastgelegd op merk­niveau. Output is direct herkenbaar als Blauwhoed.</p>
+    </div>
+  </div>
+
+  <div class="deliverable">
+    <div class="icon">◆</div>
+    <div>
+      <h3>Print‑klare verkoopbrochures, presentaties en project­websites</h3>
+      <p>Drie outputkanalen per project, te genereren binnen één werkdag in plaats van een traject van weken. Vrij van losse leveranciers per kanaal.</p>
+    </div>
+  </div>
+
+  <div class="deliverable">
+    <div class="icon">◆</div>
+    <div>
+      <h3>Integraties met jullie bestaande tooling</h3>
+      <p>Koppelingen met Forma, jullie CMS / website­platform, sales‑CRM en (indien gewenst) een Digital Asset Management‑oplossing.</p>
+    </div>
+  </div>
+
+  <div class="deliverable">
+    <div class="icon">◆</div>
+    <div>
+      <h3>Opgeleide eindgebruikers + train‑de‑trainer materiaal</h3>
+      <p>Blauwhoed is binnen de organisatie zelf in staat om nieuwe sferen, nieuwe doelgroepen en nieuwe projecten op te zetten — zonder afhankelijk te zijn van ons.</p>
+    </div>
+  </div>
+
+  <div class="deliverable">
+    <div class="icon">◆</div>
+    <div>
+      <h3>Doorlopend beheer, support en doorontwikkeling</h3>
+      <p>Infrastructuur, AI‑model­updates en functionele doorontwikkeling onder één maandbedrag — zonder verrassingen en met een vast aanspreekpunt.</p>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="brand">AI Group&nbsp;× Blauwhoed</span>
+    <span>Aanbieding — 16 mei 2026</span>
+    <span>08</span>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════════════ -->
+<!-- PAGINA 9 — Afsluiting & contact                -->
+<!-- ═════════════════════════════════════════════ -->
+<section class="page">
+  <div class="section-head">
+    <div class="eyebrow">Volgende stap</div>
+    <div class="num">09 / 09</div>
+  </div>
+  <hr class="divider-thick">
+
+  <h2>Klaar om te beginnen</h2>
+  <p class="lead">
+    De technologie staat. Het prototype draait. De enige variabele is Blauwhoed‑specifieke kennis — en die brengen jullie zelf in tijdens Fase&nbsp;1. Wij denken dat we binnen acht weken na startdatum een werkend, op Blauwhoed afgestemd resultaat kunnen tonen op een echt project.
+  </p>
+
+  <h4>Wat wij van Blauwhoed nodig hebben</h4>
+  <ul class="clean">
+    <li>Toegang tot één lopend of recent project — inclusief Forma‑bestanden en huidig promotie­materiaal als referentie</li>
+    <li>Beschikbaarheid van 3–5 sleutel­medewerkers (verkoop, marketing, ontwikkeling, communicatie) tijdens Fase&nbsp;1</li>
+    <li>Eén opdrachtgever/sponsor aan Blauwhoed‑zijde die beslis­bevoegd is over de fasen</li>
+    <li>De Blauwhoed huisstijl­gidsen, fonts en (indien beschikbaar) beeld­bibliotheek</li>
+  </ul>
+
+  <h4 style="margin-top:6mm;">Wat wij voorstellen als volgende stap</h4>
+  <ol class="clean" style="padding-left:18px;">
+    <li>Een sessie van 60 minuten waarin we het prototype live demonstreren met jullie meekijkend en alle vragen beantwoorden</li>
+    <li>Een kennismakings­workshop van een halve dag op locatie bij Blauwhoed — vrijblijvend, en bedoeld om Fase&nbsp;1 voor te bereiden</li>
+    <li>Akkoord op Fase&nbsp;1 (Analyse &amp; Discovery) — vanaf dat moment loopt de planning</li>
+  </ol>
+
+  <div class="closing-card">
+    <h3>Laten we het verschil <span class="highlight-text">samen</span> maken.</h3>
+    <p>We werken graag samen met jullie team om van de Forma‑output van Blauwhoed het sterkste verhaal te maken dat de markt te zien krijgt. Wij hebben de technologie, jullie hebben de projecten en de doelgroepen — de combinatie levert resultaten waar geen visualisatie­bureau tegenop kan.</p>
+    <div class="contact">
+      <div>
+        <div class="label">Contactpersoon</div>
+        <div class="value">AI Group</div>
+        <div class="small" style="color:rgba(245,241,234,0.7); margin-top:1mm;">pholte20@gmail.com</div>
+      </div>
+      <div>
+        <div class="label">Geldigheid offerte</div>
+        <div class="value">tot 16 juli 2026</div>
+        <div class="small" style="color:rgba(245,241,234,0.7); margin-top:1mm;">aanbieding op basis van Forma‑case "Buiten Gewoon Wijk"</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="brand">AI Group&nbsp;× Blauwhoed</span>
+    <span>Aanbieding — 16 mei 2026</span>
+    <span>09</span>
+  </div>
+</section>
+
+</body>
+</html>

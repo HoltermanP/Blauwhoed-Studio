@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aanbiedingsdocument Blauwhoed - Forma naar presentatiemateriaal</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      :root {
+        --ink: #101820;
+        --muted: #5d6872;
+        --paper: #f3f7fb;
+        --panel: #ffffff;
+        --green: #0052a5;
+        --gold: #00a3d7;
+        --line: rgba(16, 24, 32, 0.14);
+        --shadow: rgba(16, 24, 32, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #ddd6c8;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+      }
+
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        position: relative;
+        width: 210mm;
+        height: 297mm;
+        overflow: hidden;
+        background: var(--paper);
+        page-break-after: always;
+        padding: 20mm;
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+      }
+
+      .page::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(120deg, rgba(255, 255, 255, 0.82), transparent 46%),
+          linear-gradient(145deg, rgba(0, 82, 165, 0.08), transparent 38%),
+          linear-gradient(315deg, rgba(0, 163, 215, 0.07), transparent 42%);
+        pointer-events: none;
+      }
+
+      .content {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 500;
+      }
+
+      h1 {
+        font-size: 55px;
+        line-height: 0.95;
+        letter-spacing: 0;
+        max-width: 640px;
+      }
+
+      h2 {
+        font-size: 34px;
+        line-height: 1.02;
+        max-width: 620px;
+      }
+
+      h3 {
+        font-size: 19px;
+        line-height: 1.12;
+      }
+
+      p {
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      strong {
+        color: var(--ink);
+        font-weight: 750;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 26px;
+        height: 1px;
+        background: var(--green);
+      }
+
+      .topbar,
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        color: #fff;
+        background: var(--ink);
+        border-radius: 7px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 18px;
+      }
+
+      .footer {
+        position: absolute;
+        right: 20mm;
+        bottom: 13mm;
+        left: 20mm;
+        color: rgba(24, 32, 24, 0.52);
+        font-size: 9px;
+        z-index: 3;
+      }
+
+      .footer::before {
+        content: "";
+        position: absolute;
+        top: -8px;
+        right: 0;
+        left: 0;
+        height: 1px;
+        background: var(--line);
+      }
+
+      .cover {
+        padding: 0;
+        background: #081018;
+      }
+
+      .cover .hero {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(1.08) contrast(1.01) brightness(1.18);
+      }
+
+      .cover::before {
+        z-index: 1;
+        background:
+          linear-gradient(90deg, rgba(3, 12, 24, 0.82) 0%, rgba(3, 12, 24, 0.48) 39%, rgba(3, 12, 24, 0.03) 100%),
+          linear-gradient(0deg, rgba(3, 12, 24, 0.5) 0%, rgba(3, 12, 24, 0.01) 50%);
+      }
+
+      .cover .content {
+        padding: 22mm 20mm 18mm;
+        color: #fff;
+      }
+
+      .cover h1 {
+        margin-top: 58mm;
+        color: #fff;
+        text-shadow: 0 3px 18px rgba(0, 0, 0, 0.52);
+      }
+
+      .cover p {
+        max-width: 470px;
+        margin-top: 16px;
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 14px;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+      }
+
+      .cover .eyebrow {
+        color: #7fd7ee;
+      }
+
+      .cover .eyebrow::before {
+        background: #7fd7ee;
+      }
+
+      .cover .meta {
+        position: absolute;
+        bottom: 21mm;
+        left: 20mm;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        width: 150mm;
+      }
+
+      .metric,
+      .tile,
+      .card,
+      .table,
+      .timeline-item {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 14px 34px var(--shadow);
+      }
+
+      .cover .metric {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.22);
+        box-shadow: none;
+        padding: 13px;
+      }
+
+      .metric .num {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 25px;
+        line-height: 1;
+      }
+
+      .metric .label {
+        margin-top: 5px;
+        color: inherit;
+        opacity: 0.72;
+        font-size: 9.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      .intro-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 16px;
+        margin-top: 22px;
+      }
+
+      .lead {
+        color: var(--ink);
+        font-size: 15px;
+        line-height: 1.52;
+      }
+
+      .asset-strip {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .asset {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+
+      .asset img {
+        display: block;
+        width: 100%;
+        height: 116px;
+        object-fit: cover;
+      }
+
+      .asset span {
+        display: block;
+        padding: 8px 9px;
+        font-size: 9.5px;
+        color: var(--muted);
+      }
+
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .tile {
+        padding: 14px;
+      }
+
+      .tile p {
+        margin-top: 8px;
+      }
+
+      .ribbon {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 20px;
+      }
+
+      .ribbon div {
+        min-height: 42px;
+        padding: 10px;
+        color: #fff;
+        background: var(--ink);
+        font-size: 9.6px;
+        line-height: 1.3;
+      }
+
+      .process {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 25px;
+      }
+
+      .step {
+        min-height: 116px;
+        padding: 12px;
+        color: #fff;
+        background: var(--ink);
+      }
+
+      .step:nth-child(even) {
+        background: var(--green);
+      }
+
+      .step .no {
+        color: rgba(255, 255, 255, 0.62);
+        font-size: 10px;
+        font-weight: 800;
+      }
+
+      .step h3 {
+        margin-top: 13px;
+        color: #fff;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .step p {
+        margin-top: 7px;
+        color: rgba(255, 255, 255, 0.74);
+        font-size: 9.5px;
+        line-height: 1.38;
+      }
+
+      .image-feature {
+        position: relative;
+        overflow: hidden;
+        height: 275px;
+        margin-top: 22px;
+        border: 1px solid var(--line);
+      }
+
+      .image-feature img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .image-feature .caption {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        max-width: 250px;
+        padding: 10px 12px;
+        color: #fff;
+        background: rgba(24, 32, 24, 0.78);
+        font-size: 10px;
+        line-height: 1.35;
+      }
+
+      .phase-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .card {
+        display: grid;
+        grid-template-columns: 23mm 1fr 34mm;
+        gap: 14px;
+        align-items: start;
+        padding: 13px;
+      }
+
+      .phase-no {
+        display: grid;
+        height: 23mm;
+        place-items: center;
+        color: #fff;
+        background: var(--green);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 22px;
+      }
+
+      .card h3 {
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        font-size: 14px;
+        font-weight: 850;
+      }
+
+      .card p {
+        margin-top: 5px;
+        font-size: 10.6px;
+      }
+
+      .price {
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 850;
+        text-align: right;
+      }
+
+      .small {
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 9px;
+        font-weight: 600;
+        text-align: right;
+      }
+
+      .table {
+        width: 100%;
+        margin-top: 18px;
+        border-collapse: collapse;
+        box-shadow: none;
+      }
+
+      .table th,
+      .table td {
+        padding: 10px 11px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+        font-size: 10.5px;
+        line-height: 1.35;
+      }
+
+      .table th {
+        color: var(--green);
+        font-size: 9px;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+
+      .table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .table .amount {
+        white-space: nowrap;
+        color: var(--ink);
+        font-weight: 850;
+      }
+
+      .deliverables {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 11px;
+        margin-top: 20px;
+      }
+
+      .deliverable {
+        min-height: 158px;
+        padding: 13px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.56);
+      }
+
+      .deliverable h3 {
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 850;
+      }
+
+      .deliverable ul,
+      .risk ul {
+        margin: 9px 0 0;
+        padding-left: 15px;
+        color: var(--muted);
+        font-size: 10.2px;
+        line-height: 1.45;
+      }
+
+      .quote {
+        margin-top: 22px;
+        padding: 18px;
+        color: #fff;
+        background: var(--ink);
+      }
+
+      .quote p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 14px;
+      }
+
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      .timeline-item {
+        min-height: 178px;
+        padding: 13px;
+      }
+
+      .timeline-item .week {
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 850;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .timeline-item h3 {
+        margin-top: 18px;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        font-size: 14px;
+        font-weight: 850;
+      }
+
+      .timeline-item p {
+        margin-top: 8px;
+        font-size: 10.5px;
+      }
+
+      .transform-wrap {
+        margin-top: 18mm;
+      }
+
+      .transform-grid {
+        display: grid;
+        grid-template-columns: 0.86fr 28px 1.14fr;
+        gap: 12px;
+        margin-top: 14px;
+        align-items: stretch;
+      }
+
+      .visual-column-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        color: var(--green);
+        font-size: 9px;
+        font-weight: 850;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+
+      .visual-column-title span:last-child {
+        color: var(--muted);
+        font-weight: 750;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      .input-stack,
+      .output-stack {
+        display: grid;
+        gap: 9px;
+      }
+
+      .visual-card {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 12px 24px rgba(16, 24, 32, 0.12);
+      }
+
+      .visual-card img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .input-card {
+        height: 93px;
+      }
+
+      .output-card {
+        height: 168px;
+      }
+
+      .visual-tag {
+        position: absolute;
+        top: 7px;
+        left: 7px;
+        padding: 5px 7px;
+        border-radius: 6px;
+        color: #fff;
+        background: rgba(8, 16, 24, 0.82);
+        font-size: 8px;
+        font-weight: 850;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .output-card .visual-tag {
+        background: rgba(0, 82, 165, 0.9);
+      }
+
+      .arrow-rail {
+        position: relative;
+        display: grid;
+        place-items: center;
+      }
+
+      .arrow-rail::before {
+        content: "";
+        position: absolute;
+        top: 32px;
+        bottom: 32px;
+        left: 50%;
+        width: 1px;
+        background: rgba(0, 82, 165, 0.35);
+      }
+
+      .arrow-badge {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        width: 28px;
+        height: 28px;
+        place-items: center;
+        color: #fff;
+        background: var(--green);
+        border-radius: 999px;
+        font-size: 17px;
+        font-weight: 900;
+      }
+
+      .transform-note {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 9px;
+        margin-top: 12px;
+      }
+
+      .transform-note div {
+        min-height: 70px;
+        padding: 11px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.76);
+        font-size: 10px;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+
+      .transform-note strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 10.5px;
+      }
+
+      .mini-plan {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .mini-plan div {
+        padding: 9px;
+        color: #fff;
+        background: var(--ink);
+        border-radius: 8px;
+        font-size: 9.2px;
+        line-height: 1.3;
+      }
+
+      .mini-plan strong {
+        display: block;
+        margin-bottom: 3px;
+        color: #7fd7ee;
+        font-size: 9px;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+
+      .closing {
+        display: grid;
+        grid-template-columns: 1fr 0.82fr;
+        gap: 20px;
+        height: 100%;
+        align-items: center;
+      }
+
+      .closing .photo-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+
+      .closing img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border: 1px solid var(--line);
+      }
+
+      .badge {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 7px 10px;
+        color: #fff;
+        background: var(--green);
+        font-size: 10px;
+        font-weight: 850;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="page cover">
+      <img class="hero" src="../public/forma/08-sfeerbeeld.png" alt="AI sfeerbeeld op basis van Forma" />
+      <div class="content">
+        <div class="topbar">
+          <div class="logo"><span class="mark">B</span><span>AI-Group x Blauwhoed</span></div>
+          <div class="eyebrow">Aanbiedingsdocument</div>
+        </div>
+        <h1>Van Forma-tekening naar verkoopklaar verhaal</h1>
+        <p>
+          Voorstel voor een AI-gedreven workflow waarmee Blauwhoed tekeningen,
+          massa's en programma uit Autodesk Forma omzet naar sfeerbeelden,
+          plattegronden, verkoopbrochures, presentaties en projectwebsites.
+        </p>
+        <div class="meta">
+          <div class="metric">
+            <div class="num">1</div>
+            <div class="label">Pilotproject</div>
+          </div>
+          <div class="metric">
+            <div class="num">102</div>
+            <div class="label">Woningen als voorbeeld</div>
+          </div>
+          <div class="metric">
+            <div class="num">8 wk</div>
+            <div class="label">Van intake tot pilotoutput</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content">
+        <div class="topbar">
+          <div class="logo"><span class="mark">B</span><span>Blauwhoed x AI Visualisatie</span></div>
+          <div class="eyebrow">Context</div>
+        </div>
+        <div style="margin-top: 29mm">
+          <h2>De vraag: hoe wordt vroege Forma-input overtuigend presentatiemateriaal?</h2>
+          <div class="intro-grid">
+            <div>
+              <p class="lead">
+                Blauwhoed wil onderzoeken wat AI kan betekenen in de stap van
+                ontwerp- en haalbaarheidsmateriaal naar overtuigende communicatie.
+                Niet als losse beeldgenerator, maar als beheersbare workflow waarin
+                medewerkers richting geven aan sfeer, doelgroep, bouwstijl en
+                verkoopverhaal.
+              </p>
+              <p style="margin-top: 12px">
+                Wij stellen voor om eerst samen het proces te analyseren: welke
+                input is beschikbaar, welke keuzes moeten mensen blijven maken,
+                welke output is nodig voor intern overleg, externe besluitvorming
+                en verkoopcommunicatie, en waar moet kwaliteit worden geborgd?
+              </p>
+              <p style="margin-top: 12px">
+                Ten opzichte van traditioneel creatief bureauwerk verschuift de
+                investering van losse productie per project naar een herbruikbare
+                applicatie. Daardoor worden varianten, updates en nieuwe projecten
+                aantoonbaar goedkoper, terwijl Blauwhoed zelf meer regie houdt.
+              </p>
+              <div class="ribbon">
+                <div>Forma-input en projectdata structureren</div>
+                <div>AI-renders en plattegronden sturen op stijl</div>
+                <div>Output formats automatisch opbouwen</div>
+                <div>Menselijke regie en kwaliteitscontrole behouden</div>
+              </div>
+            </div>
+            <div>
+              <div class="asset">
+                <img src="../public/forma/04-invulling.png" alt="Forma stedenbouwkundige invulling" />
+                <span>Forma-input: eerste stedenbouwkundige schets</span>
+              </div>
+              <div class="asset" style="margin-top: 10px">
+                <img src="assets/ai-output-ochtendnevel.png" alt="AI sfeerbeeld output" />
+                <span>AI-output: sfeerbeeld dat het verhaal verkoopbaar maakt</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>Voorstel Blauwhoed</span><span>01 / Context</span></div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content">
+        <div class="topbar">
+          <div class="logo"><span class="mark">B</span><span>Forma naar output</span></div>
+          <div class="eyebrow">Werkwijze</div>
+        </div>
+        <div style="margin-top: 25mm">
+          <h2>Een gecontroleerde keten van bronmateriaal naar meerdere communicatiedragers</h2>
+          <p style="max-width: 620px; margin-top: 10px">
+            De waarde zit in herhaalbaarheid. Dezelfde Forma-bron kan meerdere
+            verhaallijnen krijgen: een groene familiewijk, een jongere doelgroep,
+            senioren, landelijk wonen of een stedelijke uitstraling. Per richting
+            kunnen sfeerbeelden, plattegronden, teksten en layouts consistent
+            worden gegenereerd.
+          </p>
+          <div class="process">
+            <div class="step">
+              <div class="no">01</div>
+              <h3>Input inventariseren</h3>
+              <p>Forma-views, programma, woningtypes, omgeving, restricties en gewenste formats.</p>
+            </div>
+            <div class="step">
+              <div class="no">02</div>
+              <h3>Stijlen definiëren</h3>
+              <p>Doelgroep, sfeer, bouwstijl, materialisatie, tone of voice en beeldregels.</p>
+            </div>
+            <div class="step">
+              <div class="no">03</div>
+              <h3>Beelden genereren</h3>
+              <p>Sfeerimpressies, vogelvluchten, gevelbeelden, interieurs en plattegronden.</p>
+            </div>
+            <div class="step">
+              <div class="no">04</div>
+              <h3>Output samenstellen</h3>
+              <p>Verkoopbrochure, interne presentatie, externe presentatie en projectwebsite.</p>
+            </div>
+            <div class="step">
+              <div class="no">05</div>
+              <h3>Controleren en leren</h3>
+              <p>Medewerkers beoordelen, scherpen prompts aan en borgen kwaliteit per projectfase.</p>
+            </div>
+          </div>
+          <div class="image-feature">
+            <img src="../public/forma/07-functies.png" alt="Functies uit Forma" />
+            <div class="caption">
+              Voorbeeldinput uit Forma: functies, parkeren, pluktuin en WIJK-gebouw
+              worden niet alleen getoond, maar vertaald naar communicatie die gevoel
+              en verkoopwaarde oproept.
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>Voorstel Blauwhoed</span><span>02 / Werkwijze</span></div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content">
+        <div class="topbar">
+          <div class="logo"><span class="mark">B</span><span>Fasering</span></div>
+          <div class="eyebrow">Aanpak</div>
+        </div>
+        <div style="margin-top: 20mm">
+          <h2>Van compacte analyse naar betaalbare pilot, opschaling en beheer</h2>
+          <div class="phase-list">
+            <div class="card">
+              <div class="phase-no">0</div>
+              <div>
+                <h3>Procesanalyse en outputdefinitie</h3>
+                <p>
+                  Een korte intake met ontwikkeling, verkoop, marketing en ontwerp.
+                  We leggen inputbronnen, gewenste output, reviewmomenten en
+                  kwaliteitscriteria vast in een praktisch pilotplan.
+                </p>
+              </div>
+              <div>
+                <div class="price">€ 3.500</div>
+                <div class="small">1 week</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="phase-no">1</div>
+              <div>
+                <h3>Pilot voor één project</h3>
+                <p>
+                  Voor één Blauwhoed-project bouwen we een werkende pilot in de applicatie:
+                  stijlkiezer, beeldgeneratie op basis van Forma-input, promptsets,
+                  reviewflow en eerste outputs voor brochure, presentatie en website.
+                </p>
+              </div>
+              <div>
+                <div class="price">€ 12.500</div>
+                <div class="small">3-4 weken</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="phase-no">2</div>
+              <div>
+                <h3>Outputproductie en templatebibliotheek</h3>
+                <p>
+                  We werken de belangrijkste formats uit tot herbruikbare templates:
+                  verkoopbrochure, interne presentatie, externe presentatie, websitepagina,
+                  beeldsets, plattegronden en tekstmodules per doelgroep.
+                </p>
+              </div>
+              <div>
+                <div class="price">€ 18.500</div>
+                <div class="small">3-4 weken</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="phase-no">3</div>
+              <div>
+                <h3>Implementatie, training en governance</h3>
+                <p>
+                  We trainen medewerkers, richten rollen in, leggen AI-richtlijnen
+                  vast en maken het proces overdraagbaar. Inclusief korte handleiding,
+                  acceptatiecriteria en beheerafspraken.
+                </p>
+              </div>
+              <div>
+                <div class="price">€ 9.500</div>
+                <div class="small">2 weken</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="phase-no">4</div>
+              <div>
+                <h3>Opschaling naar meerdere projecten</h3>
+                <p>
+                  Uitrol naar extra projecten, optimalisatie van promptsets en
+                  doorontwikkeling op basis van meetbare ervaringen uit de pilot.
+                  De kosten dalen per project doordat templates en prompts herbruikbaar zijn.
+                </p>
+              </div>
+              <div>
+                <div class="price">vanaf € 7.500</div>
+                <div class="small">per uitrolronde</div>
+              </div>
+            </div>
+          </div>
+          <p style="margin-top: 12px; font-size: 10px">
+            Alle bedragen zijn indicatief, exclusief btw en externe AI-rendercredits.
+            De prijsstelling is bewust lager dan een volledig creatief-bureauproductietraject,
+            omdat de applicatie veel repeterend ontwerp-, beeld- en opmaakwerk herbruikbaar maakt.
+          </p>
+        </div>
+        <div class="footer"><span>Voorstel Blauwhoed</span><span>03 / Fasering</span></div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content">
+        <div class="topbar">
+          <div class="logo"><span class="mark">B</span><span>Pilotoutput</span></div>
+          <div class="eyebrow">Deliverables</div>
+        </div>
+        <div style="margin-top: 23mm">
+          <h2>De pilot levert direct bruikbaar presentatiemateriaal op</h2>
+          <p style="max-width: 635px; margin-top: 10px">
+            Het pilotproject is bedoeld om de kwaliteit van de workflow te bewijzen.
+            Daarom leveren we niet alleen techniek op, maar ook concrete output die
+            Blauwhoed intern kan beoordelen en extern kan laten zien.
+          </p>
+          <div class="deliverables">
+            <div class="deliverable">
+              <h3>Verkoopbrochure</h3>
+              <ul>
+                <li>Cover en spread-opzet</li>
+                <li>Projectverhaal per doelgroep</li>
+                <li>Sfeerbeelden en plattegronden</li>
+                <li>Printklare PDF-richting</li>
+              </ul>
+            </div>
+            <div class="deliverable">
+              <h3>Interne presentatie</h3>
+              <ul>
+                <li>Proces, keuzes en varianten</li>
+                <li>Beslis-slides voor teamoverleg</li>
+                <li>Vergelijking van stijlen</li>
+                <li>Herbruikbaar slidedeck</li>
+              </ul>
+            </div>
+            <div class="deliverable">
+              <h3>Externe presentatie</h3>
+              <ul>
+                <li>Stakeholderverhaal</li>
+                <li>Visuele onderbouwing</li>
+                <li>Voor/na: Forma naar beleving</li>
+                <li>Beeldregie per doelgroep</li>
+              </ul>
+            </div>
+            <div class="deliverable">
+              <h3>Projectwebsite</h3>
+              <ul>
+                <li>Responsieve preview</li>
+                <li>Hero, woningtypes, omgeving</li>
+                <li>Beeld- en tekstmodules</li>
+                <li>Klaar voor CMS-vertaling</li>
+              </ul>
+            </div>
+            <div class="deliverable">
+              <h3>AI-beeldbibliotheek</h3>
+              <ul>
+                <li>Vogelvlucht en straatniveau</li>
+                <li>Interieur en leefstijl</li>
+                <li>Stijlpresets en prompts</li>
+                <li>Reviewstatus per beeld</li>
+              </ul>
+            </div>
+            <div class="deliverable">
+              <h3>Werkproces</h3>
+              <ul>
+                <li>Inputchecklist</li>
+                <li>Review- en akkoordflow</li>
+                <li>Kwaliteitscriteria</li>
+                <li>Beheer- en rolverdeling</li>
+              </ul>
+            </div>
+          </div>
+          <div class="asset-strip">
+            <div class="asset">
+              <img src="../public/forma/11-woningtypes.png" alt="Woningtypes uit Forma" />
+              <span>Forma-input: woningtypes en programma als basis voor brochure en website</span>
+            </div>
+            <div class="asset">
+              <img src="../public/forma/09-natuur.png" alt="Wonen met natuur" />
+              <span>Forma-input: ruimtelijke logica en natuurconcept sturen de AI-output</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>Voorstel Blauwhoed</span><span>04 / Deliverables</span></div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content">
+        <div class="topbar">
+          <div class="logo"><span class="mark">B</span><span>Kostenmodel</span></div>
+          <div class="eyebrow">Investering</div>
+        </div>
+        <div style="margin-top: 20mm">
+          <h2>Investering: goedkoper dan maatwerkproductie, waardevol door hergebruik</h2>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Onderdeel</th>
+                <th>Resultaat</th>
+                <th>Investering</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fase 0</strong><br />Procesanalyse</td>
+                <td>Compact pilotplan, outputdefinitie, inputchecklist, risico's en besluitmomenten.</td>
+                <td class="amount">€ 3.500</td>
+              </tr>
+              <tr>
+                <td><strong>Fase 1</strong><br />Pilot</td>
+                <td>Werkende pilot voor één project, inclusief beeldgeneratie en eerste outputformats.</td>
+                <td class="amount">€ 12.500</td>
+              </tr>
+              <tr>
+                <td><strong>Fase 2</strong><br />Templatebibliotheek</td>
+                <td>Brochure-, presentatie- en websiteformats met herbruikbare prompt- en stijlbibliotheek.</td>
+                <td class="amount">€ 18.500</td>
+              </tr>
+              <tr>
+                <td><strong>Fase 3</strong><br />Implementatie</td>
+                <td>Training, rollen, kwaliteitscontrole, korte documentatie en overdracht.</td>
+                <td class="amount">€ 9.500</td>
+              </tr>
+              <tr>
+                <td><strong>Fase 4</strong><br />Opschaling</td>
+                <td>Uitrol naar extra projecten en procesoptimalisatie op basis van pilotdata.</td>
+                <td class="amount">vanaf € 7.500</td>
+              </tr>
+            </tbody>
+          </table>
+          <table class="table" style="margin-top: 16px">
+            <thead>
+              <tr>
+                <th>Beheerpakket</th>
+                <th>Inbegrepen</th>
+                <th>Per maand</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Basis</strong></td>
+                <td>Hosting, monitoring, kleine updates, promptbeheer en 3 supporturen.</td>
+                <td class="amount">€ 950</td>
+              </tr>
+              <tr>
+                <td><strong>Groei</strong></td>
+                <td>Alles uit Basis plus maandelijkse optimalisatie, 8 supporturen en template-updates.</td>
+                <td class="amount">€ 1.750</td>
+              </tr>
+              <tr>
+                <td><strong>Enterprise</strong></td>
+                <td>Alles uit Groei plus SLA-light, kwartaalroadmap, governancecheck en 16 supporturen.</td>
+                <td class="amount">€ 3.250</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="quote">
+            <p>
+              Advies: start met Fase 0 en Fase 1 als compacte pilot voor € 16.000.
+              Daarmee krijgt Blauwhoed een werkend bewijs en concrete output, tegen
+              een niveau dat duidelijk onder een traditioneel creatief-bureauproductietraject
+              ligt. De gezonde omzet ontstaat daarna uit templates, extra projecten en beheer.
+            </p>
+          </div>
+        </div>
+        <div class="footer"><span>Voorstel Blauwhoed</span><span>05 / Kosten</span></div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content">
+        <div class="topbar">
+          <div class="logo"><span class="mark">B</span><span>Input naar output</span></div>
+          <div class="eyebrow">Transformatie</div>
+        </div>
+        <div style="margin-top: 24mm">
+          <h2>Van Forma-tekeningen naar AI-sfeerbeelden</h2>
+          <p style="max-width: 650px; margin-top: 10px">
+            De applicatie gebruikt de Forma-tekeningen als inhoudelijke input:
+            massa, functies, randvoorwaarden en ruimtelijke logica. De output is
+            geen nieuwe Forma-tekening, maar verkoopbaar presentatiemateriaal:
+            sfeerbeelden die beleving, doelgroep en verhaal zichtbaar maken.
+          </p>
+          <div class="transform-grid">
+            <div>
+              <div class="visual-column-title">
+                <span>Forma-tekeningen</span><span>input</span>
+              </div>
+              <div class="input-stack">
+                <div class="visual-card input-card">
+                  <img src="assets/forma-input-alzijdig.png" alt="Forma input alzijdige blokken" />
+                  <div class="visual-tag">Input 01 · alzijdig</div>
+                </div>
+                <div class="visual-card input-card">
+                  <img src="assets/forma-input-functies.png" alt="Forma input functies" />
+                  <div class="visual-tag">Input 02 · functies</div>
+                </div>
+                <div class="visual-card input-card">
+                  <img src="assets/forma-input-spuitzones.png" alt="Forma input spuitzones" />
+                  <div class="visual-tag">Input 03 · randvoorwaarden</div>
+                </div>
+              </div>
+            </div>
+            <div class="arrow-rail">
+              <div class="arrow-badge">→</div>
+            </div>
+            <div>
+              <div class="visual-column-title">
+                <span>AI-sfeerbeelden</span><span>output</span>
+              </div>
+              <div class="output-stack">
+                <div class="visual-card output-card">
+                  <img src="assets/ai-output-ochtendnevel.png" alt="AI output ochtendnevel boven bloemrijk grasland" />
+                  <div class="visual-tag">Output 01 · vogelvlucht</div>
+                </div>
+                <div class="visual-card output-card">
+                  <img src="assets/ai-output-binnenring.png" alt="AI output vader leert dochter fietsen op de binnenring" />
+                  <div class="visual-tag">Output 02 · leefwereld</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="transform-note">
+            <div>
+              <strong>Wat blijft feitelijk?</strong>
+              Locatie, massaopbouw, functies, routes, parkeren en randvoorwaarden
+              komen uit Forma en projectdata.
+            </div>
+            <div>
+              <strong>Wat voegt AI toe?</strong>
+              Beleving, materialisatie, licht, landschap, doelgroep en herkenbare
+              dagelijkse scenes.
+            </div>
+            <div>
+              <strong>Wat controleert Blauwhoed?</strong>
+              Stijlrichting, doelgroep, realisme, commerciële boodschap en
+              akkoord op publiceerbare output.
+            </div>
+          </div>
+          <div class="mini-plan">
+            <div><strong>Week 1</strong>Input, scope en projectkeuzes scherpstellen.</div>
+            <div><strong>Week 2-4</strong>Pilot bouwen en eerste beeldsets genereren.</div>
+            <div><strong>Week 5-7</strong>Brochure, presentatie en websitepreview uitwerken.</div>
+            <div><strong>Week 8</strong>Review, overdracht en besluit over opschaling.</div>
+          </div>
+        </div>
+        <div class="footer"><span>Voorstel Blauwhoed</span><span>06 / Input naar output</span></div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="content">
+        <div class="closing">
+          <div>
+            <div class="eyebrow">Voorstel</div>
+            <h2 style="margin-top: 18px">Start klein, bewijs de waarde, schaal daarna beheerst op</h2>
+            <p class="lead" style="margin-top: 14px">
+              Met deze aanpak krijgt Blauwhoed snel tastbaar bewijs van wat AI kan
+              betekenen voor projectcommunicatie, zonder de regie op kwaliteit,
+              inhoud en merkgevoel los te laten.
+            </p>
+            <p style="margin-top: 12px">
+              De pilot maakt zichtbaar hoe Forma-input kan uitgroeien tot een
+              verkoopbaar verhaal: van tekeningen en massa's naar beelden,
+              plattegronden, presentaties, brochures en websites die aansluiten bij
+              doelgroep, bouwstijl en commerciële fase.
+            </p>
+            <span class="badge">Voorgestelde eerste stap: Fase 0 + Fase 1</span>
+          </div>
+          <div class="photo-grid">
+            <img src="../public/forma/01-locatie.png" alt="Locatie Forma" />
+            <img src="../public/forma/02-ligging.png" alt="Ligging Forma" />
+            <img src="../public/forma/10-alzijdig.png" alt="Alzijdige blokken" />
+            <img src="../public/forma/08-sfeerbeeld.png" alt="Sfeerbeeld" />
+          </div>
+        </div>
+        <div class="footer"><span>Voorstel Blauwhoed</span><span>07 / Afsluiting</span></div>
+      </div>
+    </section>
+  </body>
+</html>
