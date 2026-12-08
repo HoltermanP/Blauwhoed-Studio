@@ -13,7 +13,8 @@ function editPrompt(style: StylePreset, scene: Scene): string {
       : "an enlarged detail of an aerial image";
   return [
     `Edit the attached image, ${subject} of ${PROJECT_BLURB}`,
-    `This is a photorealistic re-lighting and styling pass, not a new design. Keep the exact camera position, focal length, framing and perspective. Do not zoom, rotate or move to ground level. Every building, shed, roof outline, window, balcony, road, path, ditch, field boundary and parking bay must stay at the same pixel position with the same shape and size. Sharpen the image but add no new structures.`,
+    `The result must look like a real, tack-sharp drone photograph taken with a full-frame camera, not a 3D render or an upscaled screenshot. The input is soft and washed out: resolve it into crisp detail, with individual timber boards, window frames, glass reflections, balcony railings, roof surface texture, separate leaves and grass, hard clean edges, deep focus, natural contrast and rich true-to-life colour. No haze, blur, noise or painterly smoothing.`,
+    `This is a photorealistic re-lighting and styling pass, not a new design. Keep the exact camera position, focal length, framing and perspective. Do not zoom, rotate or move to ground level. Every building, shed, roof outline, window, balcony, road, path, ditch, field boundary and parking bay must stay at the same pixel position with the same shape and size. Refine surfaces and detail but add no new structures.`,
     `Change only light, sky tones, season, weather, the colour and density of low planting, and add small people or loose objects on existing open ground, at the correct scale for this height.`,
     `Scene: ${scene.text}. Mood: "${style.name}", ${style.vibe}, for ${style.audience}.`,
     `Remove any logo or text label.`,

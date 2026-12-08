@@ -7,9 +7,9 @@ export {
 } from "./prompts";
 
 export type GenerateOptions = {
-  size?: "1024x1024" | "1536x1024" | "1024x1536" | "1856x960";
+  size?: "1024x1024" | "2304x1536" | "2560x1328";
   area?: string;
-  quality?: "low" | "medium" | "high" | "auto";
+  quality?: "low" | "medium" | "high" | "xhigh" | "auto";
   signal?: AbortSignal;
 };
 

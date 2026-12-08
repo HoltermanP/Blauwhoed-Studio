@@ -7,7 +7,10 @@ import { AREAS, type AreaId } from "@/data/areas";
 const BASE = path.join("public", "forma", "referentie", "vogelvlucht.png");
 
 /** De hele vogelvlucht, of een uitsnede vergroot naar het uitvoerformaat. */
-export async function loadReferenceFiles(area?: string): Promise<File[]> {
+export async function loadReferenceFiles(
+  area?: string,
+  size = "2304x1536"
+): Promise<File[]> {
   let buffer: Buffer = await readFile(path.join(process.cwd(), BASE));
   if (area !== undefined) {
     if (!Object.hasOwn(AREAS, area)) throw new Error(`Onbekende uitsnede: ${area}`);
@@ -20,7 +23,10 @@ export async function loadReferenceFiles(area?: string): Promise<File[]> {
         width: w,
         height: h,
       })
-      .resize(1536, 1024)
+      .resize(...(size.split("x").map(Number) as [number, number]), {
+        kernel: "lanczos3",
+      })
+      .sharpen()
       .png()
       .toBuffer();
   }

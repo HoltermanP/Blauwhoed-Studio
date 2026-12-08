@@ -11,9 +11,13 @@ type OpenAiImageResponse = {
   error?: { message?: string };
 };
 
-// 1856x960 is exact het formaat van de vogelvlucht-referentie.
-type Size = "1024x1024" | "1536x1024" | "1024x1536" | "1856x960";
-type Quality = "low" | "medium" | "high" | "auto";
+// 2560x1328 heeft de verhouding van de vogelvlucht-referentie.
+type Size = "1024x1024" | "2304x1536" | "2560x1328";
+type Quality = "low" | "medium" | "high" | "xhigh" | "auto";
+
+// JPEG houdt grote beelden onder de responslimiet van Vercel (4,5 MB).
+const OUTPUT_FORMAT = "jpeg";
+const OUTPUT_COMPRESSION = 92;
 
 export type GenerationParams = {
   prompt: string;
@@ -44,11 +48,11 @@ async function resolveDataUrl(res: Response): Promise<string> {
   const json = await readJson(res);
   const item = json.data?.[0];
   if (!item) throw new Error("Geen beeld terug van OpenAI.");
-  if (item.b64_json) return `data:image/png;base64,${item.b64_json}`;
+  if (item.b64_json) return `data:image/${OUTPUT_FORMAT};base64,${item.b64_json}`;
   if (item.url) {
     const r = await fetch(item.url);
     const buf = Buffer.from(await r.arrayBuffer());
-    return `data:image/png;base64,${buf.toString("base64")}`;
+    return `data:image/${OUTPUT_FORMAT};base64,${buf.toString("base64")}`;
   }
   throw new Error("Onverwacht antwoordformaat van OpenAI.");
 }
@@ -67,6 +71,8 @@ export async function generateFromText(
     prompt: params.prompt,
     size: params.size ?? defaultSize,
     quality: params.quality ?? "high",
+    output_format: OUTPUT_FORMAT,
+    output_compression: OUTPUT_COMPRESSION,
     n: 1,
   };
   const res = await fetch(ENDPOINT_GENERATIONS, {
@@ -88,8 +94,10 @@ export async function generateFromEdits(
   const fd = new FormData();
   fd.append("model", IMAGE_MODEL);
   fd.append("prompt", params.prompt);
-  fd.append("size", params.size ?? "1536x1024");
-  fd.append("quality", params.quality ?? "high");
+  fd.append("size", params.size ?? "2304x1536");
+  fd.append("quality", params.quality ?? "xhigh");
+  fd.append("output_format", OUTPUT_FORMAT);
+  fd.append("output_compression", String(OUTPUT_COMPRESSION));
   fd.append("n", "1");
   for (const file of referenceFiles) {
     fd.append("image[]", file, file.name);

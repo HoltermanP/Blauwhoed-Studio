@@ -41,9 +41,9 @@ export function GeneratePanel({ open, onClose, style, library }: Props) {
     try {
       const prompt = buildPrompt(style, scene);
       const result = await generateImage(imageKey(style.id, i), prompt, {
-        size: scene.kind === "aerial" ? "1856x960" : "1536x1024",
+        size: scene.kind === "aerial" ? "2560x1328" : "2304x1536",
         area: scene.area,
-        quality: "high",
+        quality: "xhigh",
       });
       await library.saveImage(style.id, i, {
         dataUrl: result.dataUrl,
@@ -100,7 +100,7 @@ export function GeneratePanel({ open, onClose, style, library }: Props) {
             <p className="text-sm text-ink/60 mt-1">
               {generatedCount} van {style.scenes.length} scenes gegenereerd. Elk beeld
               wordt door <code className="text-[12px]">gpt-image-2.6-sunburst</code> gemaakt op{" "}
-              <span className="font-semibold">high</span> kwaliteit. Elke scene
+              <span className="font-semibold">xhigh</span> kwaliteit. Elke scene
               is een bewerking van het Forma-sfeerbeeld of een uitsnede daarvan, met
               hetzelfde camerastandpunt. Controleer de bebouwing voor je publiceert.
             </p>

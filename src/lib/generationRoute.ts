@@ -37,7 +37,7 @@ export async function handleGeneration(
     const id = await insertImage({
       key,
       prompt,
-      mime: "image/png",
+      mime: dataUrl.slice(5, dataUrl.indexOf(";")),
       data: Buffer.from(dataUrl.slice(dataUrl.indexOf(",") + 1), "base64"),
       createdAt: new Date(createdAt),
     });

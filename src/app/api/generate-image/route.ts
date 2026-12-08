@@ -7,6 +7,6 @@ export const maxDuration = 300;
 
 export async function POST(req: Request) {
   return handleGeneration(req, async (p) =>
-    generateFromEdits(p, await loadReferenceFiles(p.area))
+    generateFromEdits(p, await loadReferenceFiles(p.area, p.size))
   );
 }
