@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { StylePreset } from "../data/styles";
 import { project } from "../data/project";
 import { GeneratedImage } from "../components/GeneratedImage";
+import { IndicativeNote } from "../components/IndicativeNote";
 import type { ImageLibrary } from "../hooks/useImageLibrary";
 
 type Props = {
@@ -356,11 +357,14 @@ function SlideView({
                   style={{ background: style.surface }}
                 >
                   {it ? (
+                    <>
                     <img
                       src={it.dataUrl}
                       alt=""
                       className="absolute inset-0 h-full w-full object-cover"
                     />
+                    <IndicativeNote />
+                    </>
                   ) : (
                     <span
                       className="absolute inset-0 grid place-items-center text-3xl"
@@ -371,15 +375,18 @@ function SlideView({
                   )}
                 </div>
                 <div
-                  className="flex-1 grid place-items-center border-t"
+                  className="relative flex-1 grid place-items-center border-t"
                   style={{ background: "white", borderColor: "rgba(0,0,0,0.08)" }}
                 >
                   {pl ? (
+                    <>
                     <img
                       src={pl.dataUrl}
                       alt=""
                       className="max-h-full max-w-full object-contain"
                     />
+                    <IndicativeNote />
+                    </>
                   ) : (
                     <span className="text-4xl" style={{ color: style.accent }}>
                       ▥

@@ -1,21 +1,28 @@
 import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import sharp from "sharp";
+import { AREAS, type AreaId } from "@/data/areas";
 
-const REFERENCE_FILES = ["08-sfeerbeeld.png", "04-invulling.png"];
+const BASE = path.join("public", "forma", "referentie", "vogelvlucht.png");
 
-let cached: File[] | null = null;
-
-export async function loadReferenceFiles(): Promise<File[]> {
-  if (cached) return cached;
-  const files = await Promise.all(
-    REFERENCE_FILES.map(async (name) => {
-      const filePath = path.join(process.cwd(), "public", "forma", name);
-      const buffer = await readFile(filePath);
-      const blob = new Blob([new Uint8Array(buffer)], { type: "image/png" });
-      return new File([blob], name, { type: "image/png" });
-    })
-  );
-  cached = files;
-  return files;
+/** De hele vogelvlucht, of een uitsnede vergroot naar het uitvoerformaat. */
+export async function loadReferenceFiles(area?: string): Promise<File[]> {
+  let buffer: Buffer = await readFile(path.join(process.cwd(), BASE));
+  if (area !== undefined) {
+    if (!Object.hasOwn(AREAS, area)) throw new Error(`Onbekende uitsnede: ${area}`);
+    const { x, y, w } = AREAS[area as AreaId];
+    const h = Math.round((w * 2) / 3);
+    buffer = await sharp(buffer)
+      .extract({
+        left: Math.round(x - w / 2),
+        top: Math.round(y - h / 2),
+        width: w,
+        height: h,
+      })
+      .resize(1536, 1024)
+      .png()
+      .toBuffer();
+  }
+  return [new File([new Uint8Array(buffer)], "referentie.png", { type: "image/png" })];
 }

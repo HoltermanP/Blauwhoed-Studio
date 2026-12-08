@@ -1,6 +1,7 @@
 import type { StylePreset } from "../data/styles";
 import { project } from "../data/project";
 import { GeneratedImage } from "../components/GeneratedImage";
+import { IndicativeNote } from "../components/IndicativeNote";
 import { textureCss } from "../lib/textures";
 import type { ImageLibrary } from "../hooks/useImageLibrary";
 
@@ -325,11 +326,14 @@ export function Website({
                     title={`Interieur ${p.code}`}
                   >
                     {it ? (
+                      <>
                       <img
                         src={it.dataUrl}
                         alt=""
                         className="absolute inset-0 h-full w-full object-cover"
                       />
+                      <IndicativeNote />
+                      </>
                     ) : (
                       <span
                         className="absolute inset-0 grid place-items-center text-2xl"
@@ -347,11 +351,14 @@ export function Website({
                     title={`Plattegrond ${p.code}`}
                   >
                     {pl ? (
+                      <>
                       <img
                         src={pl.dataUrl}
                         alt=""
                         className="absolute inset-0 h-full w-full object-contain"
                       />
+                      <IndicativeNote />
+                      </>
                     ) : (
                       <span
                         className="absolute inset-0 grid place-items-center text-3xl"

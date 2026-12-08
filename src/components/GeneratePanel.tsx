@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { StylePreset } from "../data/styles";
 import { buildPrompt, generateImage } from "../lib/generator";
+import { imageKey } from "../lib/imageCache";
 import type { ImageLibrary } from "../hooks/useImageLibrary";
 
 type Props = {
@@ -39,15 +40,21 @@ export function GeneratePanel({ open, onClose, style, library }: Props) {
     setErrors((e) => ({ ...e, [i]: "" }));
     try {
       const prompt = buildPrompt(style, scene);
-      const dataUrl = await generateImage(prompt, {
-        size: scene.kind === "aerial" ? "1536x1024" : "1536x1024",
+      const result = await generateImage(imageKey(style.id, i), prompt, {
+        size: scene.kind === "aerial" ? "1856x960" : "1536x1024",
+        area: scene.area,
         quality: "high",
       });
       await library.saveImage(style.id, i, {
-        dataUrl,
+        dataUrl: result.dataUrl,
         prompt,
-        createdAt: Date.now(),
-      });
+        createdAt: result.createdAt,
+      }, !result.saveError);
+      if (result.saveError) {
+        throw new Error(
+          `Wel gemaakt, niet in de database opgeslagen (${result.saveError})`
+        );
+      }
       setStatuses((s) => ({ ...s, [i]: "done" }));
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -92,10 +99,10 @@ export function GeneratePanel({ open, onClose, style, library }: Props) {
             <h2 className="font-display text-2xl mt-0.5">{style.name}</h2>
             <p className="text-sm text-ink/60 mt-1">
               {generatedCount} van {style.scenes.length} scenes gegenereerd. Elk beeld
-              wordt door <code className="text-[12px]">gpt-image-2</code> gemaakt op{" "}
-              <span className="font-semibold">high</span> kwaliteit (1536×1024), met de
-              Forma-tekeningen (sfeerbeeld + invulling) als visuele referentie zodat de
-              bebouwing en het landschap kloppen.
+              wordt door <code className="text-[12px]">gpt-image-2.6-sunburst</code> gemaakt op{" "}
+              <span className="font-semibold">high</span> kwaliteit. Elke scene
+              is een bewerking van het Forma-sfeerbeeld of een uitsnede daarvan, met
+              hetzelfde camerastandpunt. Controleer de bebouwing voor je publiceert.
             </p>
           </div>
           <button

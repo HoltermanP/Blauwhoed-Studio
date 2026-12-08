@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { StylePreset } from "../data/styles";
 import { project } from "../data/project";
 import { buildFloorPlanPrompt, generateFloorPlan } from "../lib/generator";
+import { floorKey } from "../lib/imageCache";
 import type { ImageLibrary } from "../hooks/useImageLibrary";
 
 type Props = {
@@ -41,15 +42,20 @@ export function GenerateFloorPanel({ open, onClose, style, library }: Props) {
     setErrors((e) => ({ ...e, [code]: "" }));
     try {
       const prompt = buildFloorPlanPrompt(style, type);
-      const dataUrl = await generateFloorPlan(prompt, {
+      const result = await generateFloorPlan(floorKey(style.id, code), prompt, {
         size: "1024x1024",
         quality: "high",
       });
       await library.saveFloor(style.id, code, {
-        dataUrl,
+        dataUrl: result.dataUrl,
         prompt,
-        createdAt: Date.now(),
-      });
+        createdAt: result.createdAt,
+      }, !result.saveError);
+      if (result.saveError) {
+        throw new Error(
+          `Wel gemaakt, niet in de database opgeslagen (${result.saveError})`
+        );
+      }
       setStatuses((s) => ({ ...s, [code]: "done" }));
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -194,7 +200,7 @@ export function GenerateFloorPanel({ open, onClose, style, library }: Props) {
 
         <div className="px-6 py-4 border-t border-black/10 flex items-center justify-between">
           <div className="text-xs text-ink/55">
-            {selected.size} geselecteerd · OpenAI <code>gpt-image-2</code>, 1024×1024,
+            {selected.size} geselecteerd · OpenAI <code>gpt-image-2.6-sunburst</code>, 1024×1024,
             high
           </div>
           <div className="flex items-center gap-2">

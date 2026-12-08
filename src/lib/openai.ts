@@ -3,18 +3,23 @@ import "server-only";
 const ENDPOINT_EDITS = "https://api.openai.com/v1/images/edits";
 const ENDPOINT_GENERATIONS = "https://api.openai.com/v1/images/generations";
 
+// Sunburst: de 2.6-variant voor detail en consistentie met referentiebeelden.
+const IMAGE_MODEL = "gpt-image-2.6-sunburst";
+
 type OpenAiImageResponse = {
   data?: { b64_json?: string; url?: string }[];
   error?: { message?: string };
 };
 
-type Size = "1024x1024" | "1536x1024" | "1024x1536";
+// 1856x960 is exact het formaat van de vogelvlucht-referentie.
+type Size = "1024x1024" | "1536x1024" | "1024x1536" | "1856x960";
 type Quality = "low" | "medium" | "high" | "auto";
 
 export type GenerationParams = {
   prompt: string;
   size?: Size;
   quality?: Quality;
+  area?: string;
 };
 
 function getApiKey(): string {
@@ -58,7 +63,7 @@ export async function generateFromText(
   defaultSize: Size = "1024x1024"
 ): Promise<string> {
   const body = {
-    model: "gpt-image-2",
+    model: IMAGE_MODEL,
     prompt: params.prompt,
     size: params.size ?? defaultSize,
     quality: params.quality ?? "high",
@@ -81,7 +86,7 @@ export async function generateFromEdits(
   referenceFiles: File[]
 ): Promise<string> {
   const fd = new FormData();
-  fd.append("model", "gpt-image-2");
+  fd.append("model", IMAGE_MODEL);
   fd.append("prompt", params.prompt);
   fd.append("size", params.size ?? "1536x1024");
   fd.append("quality", params.quality ?? "high");

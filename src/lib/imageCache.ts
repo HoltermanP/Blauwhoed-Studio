@@ -3,9 +3,12 @@ import { get, set, del, keys } from "idb-keyval";
 const PREFIX = "img:";
 
 export type CachedImage = {
+  /** Bron voor <img>: URL naar de database, of een data-URL zolang niet opgeslagen. */
   dataUrl: string;
   prompt: string;
   createdAt: number;
+  /** Lokale kopie die al in de database staat. */
+  uploaded?: boolean;
 };
 
 export async function getCachedImage(key: string): Promise<CachedImage | null> {

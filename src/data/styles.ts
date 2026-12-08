@@ -1,3 +1,4 @@
+import type { AreaId } from "./areas";
 export type StyleId =
   | "groen"
   | "jong"
@@ -11,6 +12,8 @@ export type SceneKind = "photo" | "aerial";
 export type Scene = {
   kind: SceneKind;
   text: string;
+  /** Deel van de vogelvlucht dat als basis dient; alleen bij kind "photo". */
+  area?: AreaId;
 };
 
 export type StylePreset = {
@@ -41,7 +44,7 @@ export type StylePreset = {
   };
   // Talking points
   bullets: string[];
-  // Scenes: 6 photo scenes + 1 aerial 3D view (last entry). The aerial scene is
+  // Scenes: 6 uitsneden (kind photo) + 1 aerial 3D view (last entry). The aerial scene is
   // used as the architectural overview render in Brochure/Presentation/Website.
   scenes: Scene[];
   // Recommended typography pair
@@ -78,12 +81,12 @@ export const styles: StylePreset[] = [
       "Wandelroutes door bloemrijk grasland",
     ],
     scenes: [
-      { kind: "photo", text: "Kinderen oogsten tomaten in de pluktuin" },
-      { kind: "photo", text: "Ochtendnevel boven het bloemrijke grasland" },
-      { kind: "photo", text: "Buurtbarbecue bij het WIJK gebouw" },
-      { kind: "photo", text: "Vader leert dochter fietsen op de binnenring" },
-      { kind: "photo", text: "Vlinders boven de bermen in juli" },
-      { kind: "photo", text: "Avondzon op de houten gevels" },
+      { kind: "photo", area: "pluktuin", text: "Kinderen oogsten in de pluktuin" },
+      { kind: "photo", area: "rand", text: "Ochtendnevel boven het bloemrijke grasland" },
+      { kind: "photo", area: "wijkgebouw", text: "Buurtbarbecue bij het WIJK gebouw" },
+      { kind: "photo", area: "hof", text: "Vader leert dochter fietsen op de binnenring" },
+      { kind: "photo", area: "rand", text: "Zomer in de bloemrijke bermen" },
+      { kind: "photo", area: "blokWest", text: "Avondzon op de houten gevels" },
       {
         kind: "aerial",
         text: "Vogelvlucht 3D-weergave — het complete plan met lommerrijke lanen en de pluktuin als groen hart",
@@ -119,12 +122,12 @@ export const styles: StylePreset[] = [
       "Compacte studio's vanaf 30 m²",
     ],
     scenes: [
-      { kind: "photo", text: "Vrienden delen pizza op het gemeenschappelijke terras" },
-      { kind: "photo", text: "Buurtfestival met DJ op het centrale plein" },
-      { kind: "photo", text: "Bakfietsen geparkeerd bij de fietsenberging" },
-      { kind: "photo", text: "Co-working ochtend in het WIJK gebouw" },
-      { kind: "photo", text: "Zomeravond, lichtsnoeren tussen de gevels" },
-      { kind: "photo", text: "Eerste sleutel — selfie in de hal" },
+      { kind: "photo", area: "wijkgebouw", text: "Vrienden eten pizza buiten bij het WIJK gebouw" },
+      { kind: "photo", area: "hof", text: "Buurtfestival met DJ op de centrale hof" },
+      { kind: "photo", area: "schuur", text: "Bakfietsen geparkeerd bij de fietsenberging" },
+      { kind: "photo", area: "wijkgebouw", text: "Werkochtend op het terras van het WIJK gebouw" },
+      { kind: "photo", area: "blokNoord", text: "Zomeravond, lichtsnoeren tussen de gevels" },
+      { kind: "photo", area: "blokZuid", text: "Verhuisdag bij de entree" },
       {
         kind: "aerial",
         text: "Vogelvlucht 3D-weergave — het complete plan met levendige binnenplaats en het WIJK gebouw als bruisende hub",
@@ -161,12 +164,12 @@ export const styles: StylePreset[] = [
       "Beweegtuin en jeu-de-boulesbaan",
     ],
     scenes: [
-      { kind: "photo", text: "Koffieochtend in de gemeenschapsruimte" },
-      { kind: "photo", text: "Wandeling met rollator over de geveegde paden" },
-      { kind: "photo", text: "Buurvrouw verzorgt de pluktuin" },
-      { kind: "photo", text: "Avondconcertje op het centrale plein" },
-      { kind: "photo", text: "Bibliotheekhoek in het WIJK gebouw" },
-      { kind: "photo", text: "Kleinkinderen op bezoek in de hof" },
+      { kind: "photo", area: "wijkgebouw", text: "Koffieochtend buiten bij het WIJK gebouw" },
+      { kind: "photo", area: "hof", text: "Wandeling met rollator over de geveegde paden" },
+      { kind: "photo", area: "pluktuin", text: "Buurvrouw verzorgt de pluktuin" },
+      { kind: "photo", area: "hof", text: "Avondconcertje op het centrale plein" },
+      { kind: "photo", area: "wijkgebouw", text: "Leestafel in de zon bij het WIJK gebouw" },
+      { kind: "photo", area: "blokWest", text: "Kleinkinderen op bezoek in de hof" },
       {
         kind: "aerial",
         text: "Vogelvlucht 3D-weergave — het complete plan met geborgen binnenhof en lichte, lage gevels",
@@ -202,12 +205,12 @@ export const styles: StylePreset[] = [
       "Privé buitenruimte bij elk appartement",
     ],
     scenes: [
-      { kind: "photo", text: "Zonsondergang weerspiegelt in stalen kozijnen" },
-      { kind: "photo", text: "Architectonische schaduwen op de gevel" },
-      { kind: "photo", text: "Mistige ochtend boven het ensemble" },
-      { kind: "photo", text: "Strak vormgegeven entree met betonnen luifel" },
-      { kind: "photo", text: "Vogelvlucht in dramatisch tegenlicht" },
-      { kind: "photo", text: "Avondverlichting accentueert de massa" },
+      { kind: "photo", area: "blokOost", text: "Zonsondergang op de gevels" },
+      { kind: "photo", area: "blokNoord", text: "Architectonische schaduwen op de gevels" },
+      { kind: "photo", area: "ensemble", text: "Mistige ochtend boven het ensemble" },
+      { kind: "photo", area: "blokZuid", text: "Strakke entreezijde in helder licht" },
+      { kind: "photo", area: "ensemble", text: "Vogelvlucht in dramatisch tegenlicht" },
+      { kind: "photo", area: "blokOost", text: "Avondverlichting accentueert de massa" },
       {
         kind: "aerial",
         text: "Vogelvlucht 3D-weergave — het complete ensemble van zes alzijdige blokken in dramatisch tegenlicht",
@@ -244,15 +247,15 @@ export const styles: StylePreset[] = [
       "Een rustig erf, auto's aan de rand",
     ],
     scenes: [
-      { kind: "photo", text: "Ochtenddauw op de moestuinbedden" },
-      { kind: "photo", text: "Schuurdeuren openen op de gedeelde werkplaats" },
-      { kind: "photo", text: "Kinderen voeren de kippen na school" },
-      { kind: "photo", text: "Zomerregen tikt op de zinken daken" },
-      { kind: "photo", text: "Maaltijd aan de lange tafel op het erf" },
-      { kind: "photo", text: "Lichtjes in de boomgaard bij schemering" },
+      { kind: "photo", area: "pluktuin", text: "Ochtenddauw over de moestuinbedden" },
+      { kind: "photo", area: "schuur", text: "Open schuurdeuren bij de gedeelde werkplaats" },
+      { kind: "photo", area: "pluktuin", text: "Kinderen voeren de kippen na school" },
+      { kind: "photo", area: "blokNoord", text: "Zomerregen tikt op de platte daken" },
+      { kind: "photo", area: "wijkgebouw", text: "Maaltijd aan de lange tafel op het erf" },
+      { kind: "photo", area: "hof", text: "Lichtjes tussen de bomen bij schemering" },
       {
         kind: "aerial",
-        text: "Vogelvlucht 3D-weergave — het complete erf met houten kappen, moestuin en boomgaard in het polderlandschap",
+        text: "Vogelvlucht 3D-weergave — het complete erf met houten gevels, moestuin en boomgaard in het polderlandschap",
       },
     ],
     fonts: { display: "Fraunces", body: "Inter" },
@@ -285,15 +288,15 @@ export const styles: StylePreset[] = [
       "+60% biodiversiteit door inheemse beplanting",
     ],
     scenes: [
-      { kind: "photo", text: "Regenbui vult de wadi tussen de blokken" },
-      { kind: "photo", text: "Bijen op de bloeiende daktuinen" },
-      { kind: "photo", text: "Zonnedek op het WIJK gebouw bij zonsopkomst" },
-      { kind: "photo", text: "Voorbijganger leest het biodiversiteitsbord" },
-      { kind: "photo", text: "Sneeuwval op de houten gevels" },
-      { kind: "photo", text: "Kinderen meten de waterstand in de wadi" },
+      { kind: "photo", area: "hof", text: "Regenbui over de groene hof" },
+      { kind: "photo", area: "rand", text: "Bijen en bloei in de bermen" },
+      { kind: "photo", area: "wijkgebouw", text: "Zonsopkomst boven het WIJK gebouw" },
+      { kind: "photo", area: "pluktuin", text: "Voorbijganger bij het biodiversiteitsbord" },
+      { kind: "photo", area: "blokWest", text: "Sneeuwval op de houten gevels" },
+      { kind: "photo", area: "rand", text: "Kinderen op ontdekkingstocht in het gras" },
       {
         kind: "aerial",
-        text: "Vogelvlucht 3D-weergave — het complete plan met wadi's, daktuinen en biodiverse randen",
+        text: "Vogelvlucht 3D-weergave — het complete plan met wadi's en biodiverse randen",
       },
     ],
     fonts: { display: "Fraunces", body: "Inter" },

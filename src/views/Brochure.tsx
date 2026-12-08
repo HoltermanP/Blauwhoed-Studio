@@ -1,6 +1,7 @@
 import type { StylePreset } from "../data/styles";
 import { project } from "../data/project";
 import { GeneratedImage } from "../components/GeneratedImage";
+import { IndicativeNote } from "../components/IndicativeNote";
 import { textureCss } from "../lib/textures";
 import type { ImageLibrary } from "../hooks/useImageLibrary";
 
@@ -251,11 +252,14 @@ export function Brochure({
                       style={{ background: style.surface }}
                     >
                       {it ? (
+                        <>
                         <img
                           src={it.dataUrl}
                           alt=""
                           className="h-full w-full object-cover"
                         />
+                        <IndicativeNote />
+                        </>
                       ) : (
                         <span
                           className="text-[11px] uppercase tracking-widest font-semibold px-2 py-1 rounded-md border"
@@ -278,11 +282,14 @@ export function Brochure({
                       }}
                     >
                       {pl ? (
+                        <>
                         <img
                           src={pl.dataUrl}
                           alt=""
                           className="max-h-full max-w-full object-contain"
                         />
+                        <IndicativeNote />
+                        </>
                       ) : (
                         <span
                           className="text-[11px] uppercase tracking-widest font-semibold px-2 py-1 rounded-md border"

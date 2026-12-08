@@ -1,41 +1,28 @@
 import type { StylePreset, Scene } from "../data/styles";
 import { project } from "../data/project";
 
-const PROJECT_BLURB = `"${project.name}" by Dutch developer Blauwhoed: a small residential development of approximately 6 low-rise apartment buildings (3 to 4 storeys), arranged loosely around a central green courtyard that contains a community vegetable garden (pluktuin) and a small communal building. The architecture is contemporary but warm — brick or wood facades, pitched or shed roofs, generous balconies. The buildings are "alzijdig" — they have no back sides. The site is surrounded by Dutch polder landscape: flat grassland with ditches and mature trees, a bordering village on one side, open farmland on the other.`;
+const PROJECT_BLURB = `"${project.name}" by Dutch developer Blauwhoed: six low-rise apartment buildings of three storeys with FLAT roofs, vertical timber cladding and stepped volumes with a central gallery, arranged around a central green courtyard with a communal building (WIJK gebouw), small timber sheds and a car park along one edge, in flat Dutch polder landscape.`;
 
 const NEGATIVES =
-  "Strict negative constraints: NO text, NO logos, NO captions, NO labels, NO annotations, NO arrows, NO floorplan overlay, NO architectural drawing or blueprint look, NO diagrammatic colored block-massing, NO sketch lines, NO watermark.";
+  "Strict negative constraints: NO pitched, gabled or shed roofs, NO extra or missing buildings, NO added storeys, extensions or canopies, NO text, NO logos, NO captions, NO labels, NO arrows, NO watermark.";
 
-function photoPrompt(style: StylePreset, sceneText: string): string {
+function editPrompt(style: StylePreset, scene: Scene): string {
+  const subject =
+    scene.kind === "aerial"
+      ? "an aerial image"
+      : "an enlarged detail of an aerial image";
   return [
-    `Generate a single photorealistic professional photograph of ${PROJECT_BLURB}`,
-    `Use the attached reference images to match exactly: the architectural style and massing of the buildings, the roof shapes, the number and arrangement of the blocks around the green courtyard, the scale of the development, and the surrounding Dutch polder landscape. Treat the references as the ground truth for layout and architecture.`,
-    `Convert the reference style from rendering/diagram into a fully photorealistic photograph. Render real building materials (brick, wood, glass), real foliage, real Dutch sky, realistic atmospheric perspective, accurate shadows, depth of field where natural, and lifelike people if they appear in the scene.`,
-    `Atmosphere preset: "${style.name}" — ${style.short}. Mood: ${style.vibe}. Intended audience: ${style.audience}.`,
-    `Specific scene to render: ${sceneText}.`,
-    `Camera and style: high-end Dutch real-estate brochure photography. Either eye-level human perspective or a low aerial drone perspective, whichever best fits the scene. Natural golden-hour or soft daylight. Sharp focus, realistic colour grading, no HDR over-processing.`,
+    `Edit the attached image, ${subject} of ${PROJECT_BLURB}`,
+    `This is a photorealistic re-lighting and styling pass, not a new design. Keep the exact camera position, focal length, framing and perspective. Do not zoom, rotate or move to ground level. Every building, shed, roof outline, window, balcony, road, path, ditch, field boundary and parking bay must stay at the same pixel position with the same shape and size. Sharpen the image but add no new structures.`,
+    `Change only light, sky tones, season, weather, the colour and density of low planting, and add small people or loose objects on existing open ground, at the correct scale for this height.`,
+    `Scene: ${scene.text}. Mood: "${style.name}", ${style.vibe}, for ${style.audience}.`,
+    `Remove any logo or text label.`,
     NEGATIVES,
-    `Output must be a pure photograph.`,
-  ].join(" ");
-}
-
-function aerialPrompt(style: StylePreset, sceneText: string): string {
-  return [
-    `Generate a single photorealistic AERIAL 3D architectural visualization of ${PROJECT_BLURB}`,
-    `CAMERA: low aerial drone perspective at approximately 45 degrees from horizontal, looking down at the ENTIRE development. The whole site fits in the frame, similar to the framing of the attached reference aerial render. NO ground-level perspective. NO interior. The viewer is above and to one side, seeing all six blocks, the central courtyard with pluktuin, and the surrounding polder landscape in one frame.`,
-    `Use the attached reference images as the ground truth for: number of buildings (six blocks), their loose arrangement around the central green courtyard, the roof shapes, the orientation toward the village on one side and farmland on the other, and the overall site scale.`,
-    `Render the buildings as real photographed architecture — actual brick, wood, and glass, with real foliage and real Dutch sky — NOT as colored solid massing or schematic blocks. The result should look like a high-end architectural visualization from a leading European architecture firm (MVRDV, Mecanoo, KCAP style): photorealistic, slightly cinematic, with accurate shadows and atmospheric perspective.`,
-    `Atmosphere preset: "${style.name}" — ${style.short}. Mood: ${style.vibe}.`,
-    `Specific framing notes: ${sceneText}.`,
-    NEGATIVES,
-    `Output must be a single coherent photorealistic 3D aerial render of the complete site.`,
   ].join(" ");
 }
 
 export function buildEditPrompt(style: StylePreset, scene: Scene): string {
-  return scene.kind === "aerial"
-    ? aerialPrompt(style, scene.text)
-    : photoPrompt(style, scene.text);
+  return editPrompt(style, scene);
 }
 
 export const buildPrompt = buildEditPrompt;

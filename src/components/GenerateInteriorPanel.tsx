@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { StylePreset } from "../data/styles";
 import { project } from "../data/project";
 import { buildInteriorPrompt, generateInterior } from "../lib/generator";
+import { interiorKey } from "../lib/imageCache";
 import type { ImageLibrary } from "../hooks/useImageLibrary";
 
 type Props = {
@@ -41,15 +42,20 @@ export function GenerateInteriorPanel({ open, onClose, style, library }: Props) 
     setErrors((e) => ({ ...e, [code]: "" }));
     try {
       const prompt = buildInteriorPrompt(style, type);
-      const dataUrl = await generateInterior(prompt, {
+      const result = await generateInterior(interiorKey(style.id, code), prompt, {
         size: "1536x1024",
         quality: "high",
       });
       await library.saveInterior(style.id, code, {
-        dataUrl,
+        dataUrl: result.dataUrl,
         prompt,
-        createdAt: Date.now(),
-      });
+        createdAt: result.createdAt,
+      }, !result.saveError);
+      if (result.saveError) {
+        throw new Error(
+          `Wel gemaakt, niet in de database opgeslagen (${result.saveError})`
+        );
+      }
       setStatuses((s) => ({ ...s, [code]: "done" }));
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -97,7 +103,7 @@ export function GenerateInteriorPanel({ open, onClose, style, library }: Props) 
               deze stijl. Elk beeld toont de woonkamer + open keuken van het betreffende
               woningtype, ingericht voor {style.audience.toLowerCase()} in de sfeer{" "}
               <span className="font-semibold">{style.vibe.toLowerCase()}</span>. Output:{" "}
-              <code className="text-[12px]">gpt-image-2</code> high, 1536×1024.
+              <code className="text-[12px]">gpt-image-2.6-sunburst</code> high, 1536×1024.
             </p>
           </div>
           <button

@@ -7,25 +7,34 @@ export {
 } from "./prompts";
 
 export type GenerateOptions = {
-  size?: "1024x1024" | "1536x1024" | "1024x1536";
+  size?: "1024x1024" | "1536x1024" | "1024x1536" | "1856x960";
+  area?: string;
   quality?: "low" | "medium" | "high" | "auto";
   signal?: AbortSignal;
 };
 
-type ApiResponse = { dataUrl: string };
+export type GenerationResult = {
+  dataUrl: string;
+  createdAt: number;
+  /** Gevuld als het beeld wel gemaakt is, maar niet in de database staat. */
+  saveError?: string;
+};
 
 async function callApi(
   path: string,
+  key: string,
   prompt: string,
   options: GenerateOptions
-): Promise<string> {
+): Promise<GenerationResult> {
   const res = await fetch(path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
+      key,
       prompt,
       size: options.size,
       quality: options.quality,
+      area: options.area,
     }),
     signal: options.signal,
   });
@@ -41,28 +50,31 @@ async function callApi(
     throw new Error(detail);
   }
 
-  const json = (await res.json()) as ApiResponse;
+  const json = (await res.json()) as GenerationResult;
   if (!json.dataUrl) throw new Error("Onverwacht antwoordformaat van server.");
-  return json.dataUrl;
+  return json;
 }
 
 export function generateImage(
+  key: string,
   prompt: string,
   options: GenerateOptions = {}
-): Promise<string> {
-  return callApi("/api/generate-image", prompt, options);
+): Promise<GenerationResult> {
+  return callApi("/api/generate-image", key, prompt, options);
 }
 
 export function generateFloorPlan(
+  key: string,
   prompt: string,
   options: GenerateOptions = {}
-): Promise<string> {
-  return callApi("/api/generate-floor-plan", prompt, options);
+): Promise<GenerationResult> {
+  return callApi("/api/generate-floor-plan", key, prompt, options);
 }
 
 export function generateInterior(
+  key: string,
   prompt: string,
   options: GenerateOptions = {}
-): Promise<string> {
-  return callApi("/api/generate-interior", prompt, options);
+): Promise<GenerationResult> {
+  return callApi("/api/generate-interior", key, prompt, options);
 }

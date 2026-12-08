@@ -2,6 +2,7 @@ import type { StylePreset } from "../data/styles";
 import { views, project } from "../data/project";
 import { SfeerImage } from "../components/SfeerImage";
 import { GeneratedImage } from "../components/GeneratedImage";
+import { IndicativeNote } from "../components/IndicativeNote";
 import { textureCss } from "../lib/textures";
 import type { ImageLibrary } from "../hooks/useImageLibrary";
 
@@ -371,11 +372,14 @@ export function Studio({
                         title={`Interieur ${p.code}`}
                       >
                         {interior ? (
+                          <>
                           <img
                             src={interior.dataUrl}
                             alt=""
                             className="h-full w-full object-cover"
                           />
+                          <IndicativeNote />
+                          </>
                         ) : (
                           <span
                             className="absolute inset-0 grid place-items-center text-[16px] opacity-50"
@@ -392,11 +396,14 @@ export function Studio({
                         title={`Plattegrond ${p.code}`}
                       >
                         {plan ? (
+                          <>
                           <img
                             src={plan.dataUrl}
                             alt=""
                             className="h-full w-full object-contain"
                           />
+                          <IndicativeNote />
+                          </>
                         ) : (
                           <span
                             className="absolute inset-0 grid place-items-center text-[18px] opacity-50"
