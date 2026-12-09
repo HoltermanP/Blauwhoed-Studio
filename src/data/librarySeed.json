@@ -1,0 +1,902 @@
+[
+  {
+    "kind": "concept",
+    "name": "Barli Base READY",
+    "category": "Modulair",
+    "supplier": "Barli",
+    "description": "Zorggeschikt woonconcept in houtskeletbouw dat als complete 3D-modules uit de fabriek komt, gestapeld tot vier lagen of grondgebonden. Geschikt voor seniorenhuisvesting waar korte bouwtijd en een hoge losmaakbaarheid tellen.",
+    "prompt": "Four-storey modular timber apartment block with flat roof, vertical wooden cladding combined with pale brick slips, generous windows, gallery access, accessible entrances and a green communal garden.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/barli-base-ready/id=1239"
+  },
+  {
+    "kind": "concept",
+    "name": "Wij Wonen 4-kamerappartementen",
+    "category": "Appartementen",
+    "supplier": "Van Wijnen",
+    "description": "Appartementenconcept met vierkamerwoningen van circa 74 m², opgebouwd uit 2D-elementen in beton, staal of een hybride met hout. Inzetbaar van laagbouw tot hoogbouw voor starters en studenten, met vrije gevelkeuze.",
+    "prompt": "Mid-rise apartment building of six storeys with repetitive bays, brick facade in warm sand tones, recessed balconies with slender steel railings, large aluminium windows and a planted entrance court.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/wij-wonen-4-kamer-appartementen/id=1373"
+  },
+  {
+    "kind": "concept",
+    "name": "Wonivo",
+    "category": "Appartementen",
+    "supplier": "KlokGroep",
+    "description": "Driekamerappartementen van ruim 55 m² met een betonnen casco dat deels prefab en deels in het werk wordt gemaakt, leverbaar tot zeven lagen. De architect bepaalt de gevel, waardoor het concept zowel voor sociale huur als koop bruikbaar is.",
+    "prompt": "Five-storey apartment block with concrete structure, red-brown brick facade with vertical window openings, projecting balconies with glass balustrades, flat roof and a sheltered ground-floor entrance.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/wonivo-pmc-7/id=165"
+  },
+  {
+    "kind": "concept",
+    "name": "geWOONcompact Studiowoning",
+    "category": "Houtbouw",
+    "supplier": "geWOONhout | TBI",
+    "description": "Compacte grondgebonden studio- of tweekamerwoning van ongeveer 32 m² in houtskeletbouw, geleverd als 3D-module met plat dak. Bedoeld voor een- en tweepersoonshuishoudens zoals starters, studenten en statushouders.",
+    "prompt": "Row of compact single-storey timber studio homes with flat roofs, light vertical wood cladding, one large window and a front door per unit, small front gardens with shrubs.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/gewooncompact-gwh-studio-woning/id=970"
+  },
+  {
+    "kind": "concept",
+    "name": "Heijmans Horizon S",
+    "category": "Houtbouw",
+    "supplier": "Heijmans",
+    "description": "Smalle grondgebonden woning met een beukmaat van 3,9 meter in een combinatie van houtskeletbouw, CLT en LVL, fabrieksmatig gemaakt. Standaard afgewerkt met baksteenstrips en een plat dak; passend bij compacte rijen voor kleine huishoudens.",
+    "prompt": "Narrow two-storey terraced timber-frame houses with flat roofs, thin brick-slip facades in muted red, tall slim windows, wooden accent panels beside front doors, tidy shared street.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/heijmans-horizon-houtskeletbouwwoning-s-beuk-39-pmc-2/id=437"
+  },
+  {
+    "kind": "concept",
+    "name": "Kombie Bungalow",
+    "category": "Modulair",
+    "supplier": "Het Bouw Bureau",
+    "description": "Modulaire grondgebonden woning van circa 79 m² met een constructie van staal en hout en een gevel van thermisch verduurzaamd hout. Leverbaar met plat dak, lessenaarsdak of zadeldak en snel te plaatsen, ook op tijdelijke locaties.",
+    "prompt": "Single-storey modular bungalow with mono-pitch roof, thermally treated brown timber cladding in vertical boards, dark window frames, covered entrance porch and a gravel path through low planting.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/kombie-bungalow/id=1350"
+  },
+  {
+    "kind": "concept",
+    "name": "Flow",
+    "category": "Houtbouw",
+    "supplier": "BAM Wonen",
+    "description": "Grondgebonden woning met een casco van kruislaaghout en een beukmaat van 4,2 meter, offsite geproduceerd en op locatie geassembleerd. De gevel wordt in de fabriek afgewerkt met minerale strips of hout; gericht op starters en ouderen.",
+    "prompt": "Three-storey terraced timber houses with flat roofs, facades combining mineral brick slips in light grey with warm wooden panels, large floor-to-ceiling windows and compact green front yards.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/flow-hout-als-duurzame-basis/id=398"
+  },
+  {
+    "kind": "concept",
+    "name": "VB Nultredenwoning",
+    "category": "Houtbouw",
+    "supplier": "VB Groep",
+    "description": "Levensloopbestendige woning met het volledige woonprogramma op de begane grond en een extra verdieping, gebouwd met een prefab houten casco. Voor senioren en kleine huishoudens; de gevel wordt afgestemd op de omgeving.",
+    "prompt": "Semi-detached two-storey homes with timber structure, brown brick ground floor and wooden upper cladding, pitched tiled roof, level threshold entrance, wide front door and a small paved terrace.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/vb-nultredenwoning/id=161"
+  },
+  {
+    "kind": "concept",
+    "name": "Trebbe HoogWonen Centraal",
+    "category": "Appartementen",
+    "supplier": "Trebbe",
+    "description": "Hoogbouwconcept voor driekamerappartementen rond een centrale kern, uitvoerbaar in prefab beton, hybride of houtbouw. De architect kiest de gevel, van metselwerk tot hout of stucwerk; toepasbaar op stedelijke locaties met hoge dichtheid.",
+    "prompt": "Slender residential tower of ten storeys with central core, brick facade in dark and light bands, corner balconies, tall windows in a regular grid and a transparent double-height lobby.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/trebbe-hoogwonen-centraal-8-lagen/id=1069"
+  },
+  {
+    "kind": "concept",
+    "name": "Blokje Op",
+    "category": "Houtbouw",
+    "supplier": "Dura Vermeer",
+    "description": "Optopconcept dat met lichte houtbouw extra woonlagen met studio's en tweekamerwoningen op bestaande appartementencomplexen zet. Te kiezen wanneer verdichting nodig is zonder nieuwe grond, met een gevel van hout, vezelcement of plaatmateriaal.",
+    "prompt": "Existing 1960s brick apartment block topped with two new lightweight timber storeys, clad in pale fibre cement panels and wooden slats, new balconies and a crisp flat roofline.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/blokje-op-optoppen-2-kamer-studio-/id=1302"
+  },
+  {
+    "kind": "concept",
+    "name": "Fijn Wonen 201 tweelaags met kap",
+    "category": "Grondgebonden",
+    "supplier": "Fijn Wonen",
+    "description": "Gezinswoning van twee lagen met zolder onder een zadeldak, modulair geproduceerd in eigen fabriek met een hybride casco. De gevel bestaat uit keramische steenstrips met variatie in kleur, voeg, kozijnen en dakkapellen.",
+    "prompt": "Terraced family houses of two storeys with gabled tiled roofs, ceramic brick-slip facades in varied red and brown tones, white window frames, small dormers and hedged front gardens.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/201-2-laags-met-kap-5718/id=957"
+  },
+  {
+    "kind": "concept",
+    "name": "Trebbe BasisWonen Rug aan Rug",
+    "category": "Grondgebonden",
+    "supplier": "Trebbe",
+    "description": "Compacte rug-aan-rugwoning van circa 67 m² in beton of een hybride van beton en hout, met keuze uit plat dak, zadeldak, schilddak of mansardekap. Bruikbaar voor betaalbare woningen in hoge dichtheid met een eigen voordeur.",
+    "prompt": "Compact back-to-back houses in a dense block, two storeys with gabled roofs, brown masonry facades with white rendered accents, each home with its own front door and bench.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/trebbe-basiswonen-rug-aan-rug/id=1058"
+  },
+  {
+    "kind": "concept",
+    "name": "Finch Zorg 2-kamerappartement",
+    "category": "Houtbouw",
+    "supplier": "Finch Buildings",
+    "description": "Zorggeschikt tweekamerappartement van ruim 56 m² in massief houten 3D-modules, te stapelen met galerij- of corridorontsluiting. Past bij projecten voor ouderen waar een lage CO2-voetafdruk en snelle montage gevraagd zijn.",
+    "prompt": "Four-storey stacked timber module apartment building with flat roof, natural wood facade in vertical boards, wide accessible galleries, large square windows and warm exposed timber visible behind the glass.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/finch-zorg-2-kamer-appartement/id=1234"
+  },
+  {
+    "kind": "concept",
+    "name": "Daiwa House modulaire eengezinswoning",
+    "category": "Modulair",
+    "supplier": "Daiwa House Modular Europe",
+    "description": "Eengezinswoning van circa 70 m² die als complete stalen en betonnen modules in een Nederlandse fabriek wordt gebouwd, demontabel en herplaatsbaar. Veel kapvormen en gevelmaterialen mogelijk, dus inpasbaar in uiteenlopende buurten.",
+    "prompt": "Row of modular two-storey family houses with gabled roofs in dark tiles, light brick facades, anthracite window frames, precise repetitive detailing and neat front gardens with low hedges.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/pmc-3-eengezinswoning/id=982"
+  },
+  {
+    "kind": "concept",
+    "name": "MorgenWonen MW5.4",
+    "category": "Prefab beton",
+    "supplier": "MorgenWonen (VolkerWessels)",
+    "description": "Geprefabriceerde gezinswoning met een beukmaat van 5,4 meter en een betonnen casco, twee lagen met kap. De gevel kan in metselwerk, hout, beton of sauswerk; een keuze voor grotere series rijwoningen met korte bouwtijd.",
+    "prompt": "Terraced houses with prefabricated concrete shell, two storeys under a gabled roof with dark tiles, red-orange brick facades, white low-maintenance window frames and solar panels on the roof.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/mw54-5400-twee-lagen-met-kap/id=11"
+  },
+  {
+    "kind": "concept",
+    "name": "Plegt-Vos Comfortabele gezinswoning hout",
+    "category": "Houtbouw",
+    "supplier": "Plegt-Vos Bouwgroep",
+    "description": "Vierkamerwoning van ruim 100 m² met een houten casco uit de gerobotiseerde fabriek, met plat dak of zadeldak. Gevel in steenstrips, hout of plaatmateriaal; geschikt voor gezinnen en voor projecten met een biobased ambitie.",
+    "prompt": "Two-storey terraced timber houses with gabled roofs, facades of grey-brown brick slips with a vertical timber-clad bay, anthracite frames, covered front door and bicycle storage in the front garden.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/comfortabele-gezinswoning-hout/id=468"
+  },
+  {
+    "kind": "concept",
+    "name": "beterBASIShuis",
+    "category": "Grondgebonden",
+    "supplier": "Koopmans (TBI)",
+    "description": "Grondgebonden woning met een hybride casco van CO2-arm beton en houtbouwelementen, van starterswoning met plat dak tot gezinswoning met kap. Standaard in metselwerk, met vrije keuze in architectuurstijl of voorontworpen gevels.",
+    "prompt": "Classic Dutch terraced houses, two storeys with gabled roof, masonry facade in red-brown brick, white window frames, small canopy above each front door and a brick garden wall.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/beterbasishuis-pmc4/id=681"
+  },
+  {
+    "kind": "concept",
+    "name": "stapelSTEK",
+    "category": "Appartementen",
+    "supplier": "Koopmans (TBI)",
+    "description": "Appartementenconcept met betonnen draagstructuur voor galerij-, corridor- en portiekwoningen tot twaalf lagen, in te richten met een configurator. Gevel in baksteen, minerale strips of hout en bouwvormen van strook tot gesloten bouwblok.",
+    "prompt": "L-shaped apartment block of six storeys with brick facade in earthy tones, deep balconies, gallery access on the courtyard side, large windows and a planted inner courtyard.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/stapelstek-pmc7/id=990"
+  },
+  {
+    "kind": "concept",
+    "name": "Hodes BioPluswoning",
+    "category": "Modulair",
+    "supplier": "Hodes Huisvesting",
+    "description": "Vierkamerwoning van circa 100 m² uit drie houtskeletmodules met zadeldak, vrijstaand of geschakeld te plaatsen en volledig demontabel. Voor starters, zowel permanent als tijdelijk, met een lichte gevel van keramiek of hout.",
+    "prompt": "Modular timber-frame houses with steep gabled roofs, facades of light ceramic slips and horizontal wooden boards, dark framed windows, set in a row along a green verge.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/hodes-biopluswoning/id=997"
+  },
+  {
+    "kind": "concept",
+    "name": "VORM Houtbouw",
+    "category": "Houtbouw",
+    "supplier": "VORM",
+    "description": "Modulair houtbouwsysteem voor gestapelde appartementen tot tien lagen, met een draagstructuur van houten kolommen en 3D-modules. Passiefhuisniveau en een hoog aandeel biobased materiaal; gevel in hout, beplating of andere systemen.",
+    "prompt": "Seven-storey timber apartment building with visible wooden columns, facade of vertical timber slats and light panels, set-back top floor, varied window sizes and balconies with wooden soffits.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/vorm-houtbouw-pmc-8/id=1441"
+  },
+  {
+    "kind": "concept",
+    "name": "VORM 6D Appartementen",
+    "category": "Appartementen",
+    "supplier": "VORM",
+    "description": "Gestandaardiseerd appartementenconcept tot acht lagen met een casco van kalkzandsteen en breedplaatvloeren en metselwerk als basisgevel. Veel gebouwd in sociale huur; de gevelindeling is flexibel en groene daken zijn een optie.",
+    "prompt": "Four-storey apartment block with masonry facade in light yellow-grey brick, horizontal balcony bands with steel railings, large windows, green sedum roof and a brick plinth with planters.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/vorm-6d-pmc-7-3-kamer/id=1434"
+  },
+  {
+    "kind": "concept",
+    "name": "Thuis met GOLDBECK",
+    "category": "Prefab beton",
+    "supplier": "GOLDBECK Nederland",
+    "description": "Systeembouw voor appartementen tot tien lagen met prefab beton, eventueel gecombineerd met staal of hout. De gevel is in overleg vrijwel vrij te kiezen; passend bij grotere complexen met een strak stramien.",
+    "prompt": "Eight-storey systematic apartment building with strict grid of prefabricated concrete elements, light grey facade with brick-textured panels, continuous balconies, floor-to-ceiling glazing and a flat roof.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/pmc-7-thuis-met-goldbeck/id=1200"
+  },
+  {
+    "kind": "concept",
+    "name": "UMBS 3-kamerappartement",
+    "category": "Modulair",
+    "supplier": "Ursem",
+    "description": "Driekamerappartement van circa 50 m² als complete 3D-module uit een geautomatiseerde fabriek, stapelbaar tot hoogbouw. Gevel in minerale strips, hout of metselwerk; geschikt voor snelle realisatie van grote aantallen in de stad.",
+    "prompt": "Twelve-storey modular apartment tower with visible module rhythm, facade of mineral brick slips in dark red, slim aluminium windows, stacked balconies and a glazed ground-floor plinth.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/umbs-3-kamer-app-50-65-m2/id=1249"
+  },
+  {
+    "kind": "concept",
+    "name": "Moos M veranda",
+    "category": "Modulair",
+    "supplier": "Moos",
+    "description": "Driekamerappartement uit twee modules van staal en kruislaaghout, ontsloten via een brede veranda die als leefgalerij dient. Volledig demontabel en stapelbaar tot acht lagen, voor permanente en tijdelijke locaties.",
+    "prompt": "Five-storey modular apartment building with wide wooden verandas along the facade, steel frame, timber cladding, residents' plants and chairs on the galleries, flat roof with solar panels.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/moos-m-veranda-pmc-7/id=692"
+  },
+  {
+    "kind": "concept",
+    "name": "Novito Hofwoningen",
+    "category": "Prefab beton",
+    "supplier": "Novito",
+    "description": "Zorggeschikte woningen van circa 61 m² uit industrieel gemaakte betonelementen, tot drie lagen gestapeld rond een groene hof. Voor ouderen die zelfstandig wonen met ontmoeting; gevel in staand of liggend metselwerk of hout.",
+    "prompt": "Two- and three-storey homes arranged around a green communal courtyard, brick facades with vertical stack-bond accents, gabled roofs, benches, flowering borders and level paths between front doors.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/novito-hofwoningen/id=1286"
+  },
+  {
+    "kind": "concept",
+    "name": "Identis",
+    "category": "Prefab beton",
+    "supplier": "Roosdom Tijhuis",
+    "description": "Conceptwoning met betonnen casco en een beukmaat rond 5,7 meter, met begane grond, verdieping en een volwaardige zolder. Veel kapvormen en maatwerk in de gevel, waardoor het concept past bij koopwoningen in uitleglocaties.",
+    "prompt": "Spacious terraced family houses with gabled roofs and brick tuit gables, red-brown masonry, white frames, French doors to the garden, dormer windows and paved driveways.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/identis-5700-mm-10140-mm-/id=1124"
+  },
+  {
+    "kind": "concept",
+    "name": "OPTIO",
+    "category": "Grondgebonden",
+    "supplier": "Whoon",
+    "description": "Woningconcept met een digitale bibliotheek van woningtypen, plattegronden, dakvormen en gevelelementen op een casco van kalkzandsteen en breedplaat. Standaard energieneutraal; architectuurstijl en materialisatie zijn binnen de spelregels vrij.",
+    "prompt": "Varied row of two-storey houses with gabled and cross-gabled roofs, facades alternating red brick and dark timber cladding, white frames, solar panels and green front gardens.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/pmc-4-optio-/id=142"
+  },
+  {
+    "kind": "concept",
+    "name": "VDL De Meeuw 2-kamerwoning",
+    "category": "Modulair",
+    "supplier": "VDL De Meeuw",
+    "description": "Gestapelde tweekamerwoning tot circa 50 m² in houten 3D-modules, leverbaar tot vijf lagen en grotendeels biobased. Te kopen, leasen of huren en daardoor ook geschikt voor flexwonen; lichte gevelafwerkingen naar keuze.",
+    "prompt": "Three-storey modular timber apartment building with flat roof, light wooden cladding with visible module joints, small balconies, external steel staircase and a simple green forecourt.",
+    "sourceName": "Conceptenboulevard",
+    "sourceUrl": "https://conceptenboulevard.nl/concepten/2-kamerwoning/id=1150"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Handvormbaksteen rood genuanceerd",
+    "category": "Gevel",
+    "supplier": "Wienerberger",
+    "description": "Gevelbaksteen met het onregelmatige, licht bezande oppervlak van handvorm in genuanceerde rode tinten. De standaardkeuze voor een warme, traditionele uitstraling in woningbouw.",
+    "prompt": "Facade of hand-moulded clay bricks in varied red and red-brown shades, slightly irregular sanded faces, stretcher bond with recessed grey mortar joints, warm traditional texture.",
+    "sourceName": "Wienerberger",
+    "sourceUrl": "https://www.wienerberger.nl/producten/gevel.html"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Wasserstrich baksteen grijs",
+    "category": "Gevel",
+    "supplier": "Wienerberger",
+    "description": "Baksteen die met water uit de vorm wordt gelost en daardoor een glad, licht gestreept oppervlak krijgt. Past bij strakke, eigentijdse gevels in grijze en gedempte kleuren.",
+    "prompt": "Facade of smooth water-struck bricks in soft grey tones with subtle streaked surface, thin flush joints in matching colour, calm contemporary masonry with sharp reveals.",
+    "sourceName": "Wienerberger",
+    "sourceUrl": "https://www.wienerberger.nl/producten/gevel.html"
+  },
+  {
+    "kind": "materiaal",
+    "name": "ClickBrick droogstapelgevel",
+    "category": "Gevel",
+    "supplier": "Wienerberger",
+    "description": "Gevelsysteem van bakstenen die zonder mortel worden gestapeld, waardoor de gevel voegloos oogt en demontabel is. Te kiezen bij circulaire ambities en een strak lijnenspel.",
+    "prompt": "Mortar-free stacked brick facade with crisp shadow lines between dark brown bricks, perfectly straight courses, no visible joints, precise modern detailing around window openings.",
+    "sourceName": "Wienerberger",
+    "sourceUrl": "https://www.wienerberger.nl/producten/gevel.html"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Geglazuurde baksteen",
+    "category": "Gevel",
+    "supplier": "Wienerberger",
+    "description": "Baksteen met een glanzende glazuurlaag die licht weerkaatst en kleur diepte geeft. Vooral als accent bij entrees, plinten of bijzondere gevelvlakken.",
+    "prompt": "Accent wall of glossy glazed bricks in deep green with light reflections, tight joints, combined with matte brickwork beside a recessed entrance doorway.",
+    "sourceName": "Wienerberger",
+    "sourceUrl": "https://www.wienerberger.nl/producten/gevel.html"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Keramische steenstrips",
+    "category": "Gevel",
+    "supplier": "Vandersanden",
+    "description": "Dunne strips van gebakken klei die op een geïsoleerde ondergrond worden verlijmd en het beeld van metselwerk geven. Gangbaar bij prefab en houtbouw waar een lichte gevel nodig is.",
+    "prompt": "Facade finished with thin clay brick slips in warm brown-red blend, appearance of traditional masonry in stretcher bond with light joints, clean edges at corners and lintels.",
+    "sourceName": "Vandersanden",
+    "sourceUrl": "https://www.vandersanden.com/nl-nl"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Pirrouet CO2-negatieve gevelsteen",
+    "category": "Gevel",
+    "supplier": "Vandersanden",
+    "description": "Gevelsteen die tijdens de productie CO2 opneemt in plaats van uitstoot en een eigen, herkenbaar uiterlijk heeft. Voor projecten die op milieuprestatie willen scoren zonder af te zien van steenachtige gevels.",
+    "prompt": "Facade of pale beige-grey bricks with fine mineral texture and soft tonal variation, flush light joints, calm sustainable masonry on a contemporary residential building.",
+    "sourceName": "Vandersanden",
+    "sourceUrl": "https://www.vandersanden.com/nl-nl"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Cedral vezelcement gevelstroken",
+    "category": "Gevel",
+    "supplier": "Etex (Cedral)",
+    "description": "Stroken van vezelcement die als gevelbekleding worden toegepast, in diverse kleuren en afwerkingen. Onderhoudsarm alternatief voor houten delen, vaak gebruikt bij schuurwoningen en opbouwen.",
+    "prompt": "Facade clad in horizontal overlapping fibre cement boards with subtle wood-grain relief, matte anthracite colour, neat corner trims and white window frames.",
+    "sourceName": "Etex Fibre Cement",
+    "sourceUrl": "https://www.etexfibrecement.com/nl-nl/products/sidings/"
+  },
+  {
+    "kind": "materiaal",
+    "name": "EQUITONE vezelcement gevelpanelen",
+    "category": "Gevel",
+    "supplier": "Etex (EQUITONE)",
+    "description": "Grote gevelpanelen van vezelcement voor geventileerde gevels, in meerdere kleuren en texturen. Geeft een strak, mineraal vlak en wordt veel ingezet bij appartementen en stedelijke blokken.",
+    "prompt": "Ventilated facade with large matte fibre cement panels in warm grey, fine linear texture, narrow open joints in a regular grid, concealed fixings and deep window reveals.",
+    "sourceName": "Etex Fibre Cement",
+    "sourceUrl": "https://www.etexfibrecement.com/nl-nl/products/panels/"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Swisspearl Patina vezelcementplaat",
+    "category": "Gevel",
+    "supplier": "Swisspearl",
+    "description": "Geautoclaveerde vezelcementplaat met een natuurlijke, licht wolkige uitstraling die mag verweren. Voor gevels waar een ingetogen, doorleefd oppervlak gewenst is.",
+    "prompt": "Facade of large fibre cement sheets with soft cloudy natural surface in sand-beige, visible stainless fixings in a neat pattern, slim shadow joints between the panels.",
+    "sourceName": "Swisspearl",
+    "sourceUrl": "https://www.swisspearl.com/nl-nl"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Rockpanel Woods gevelplaat",
+    "category": "Gevel",
+    "supplier": "Rockpanel (ROCKWOOL Group)",
+    "description": "Plaatmateriaal voor geventileerde gevels, dakranden en boeiboorden met een houtdessin. Te kiezen wanneer de warmte van hout gevraagd wordt met weinig onderhoud.",
+    "prompt": "Facade panels with realistic oak wood print in horizontal strips, even colour without weathering, combined with dark grey fascia boards along a flat roof edge.",
+    "sourceName": "Rockpanel",
+    "sourceUrl": "https://www.rockpanel.com/nl/"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Trespa Meteon HPL-gevelplaat",
+    "category": "Gevel",
+    "supplier": "Trespa",
+    "description": "Hogedruklaminaat voor buitengevels in effen kleuren en natuurlijke decors. Geschikt voor vlakke, kleurvaste gevelvlakken, borstweringen en balkonpanelen.",
+    "prompt": "Smooth high-pressure laminate facade panels in muted terracotta colour, satin finish, crisp panel joints in a vertical rhythm, matching balcony fronts on an apartment building.",
+    "sourceName": "Trespa",
+    "sourceUrl": "https://www.trespa.com/nl_NL"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Platowood Fraké gevelbekleding",
+    "category": "Gevel",
+    "supplier": "Platowood",
+    "description": "Thermisch gemodificeerd hardhout dat alleen met warmte en water is verduurzaamd, leverbaar in profielen als channelsiding en rhombus en in afwerkingen van naturel tot gebrand. Vormvast en geschikt voor gesloten of open houten gevels.",
+    "prompt": "Facade of thermally modified hardwood boards in warm chocolate brown, vertical rhombus profile with fine open joints, blind fixing, subtle grain and slight silver weathering at edges.",
+    "sourceName": "Platowood",
+    "sourceUrl": "https://www.platowood.nl/"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Verticale houten delen, naturel vergrijzend",
+    "category": "Gevel",
+    "supplier": null,
+    "description": "Onbehandelde houten gevelbekleding in verticale delen die in enkele jaren zilvergrijs verweert. Past bij landelijke en biobased ontwerpen waar een natuurlijk verouderend beeld gewenst is.",
+    "prompt": "Vertical untreated timber cladding weathered to silver grey, narrow boards with open joints, visible grain and knots, uneven natural patina, set above a dark plinth.",
+    "sourceName": null,
+    "sourceUrl": null
+  },
+  {
+    "kind": "materiaal",
+    "name": "Zwart gebrand hout",
+    "category": "Gevel",
+    "supplier": null,
+    "description": "Houten gevelbekleding waarvan het oppervlak is verkoold, wat een diepzwarte, licht geschubde textuur geeft. Vaak gekozen voor schuurwoningen en als contrast met lichte kozijnen.",
+    "prompt": "Charred black timber cladding with crackled scaled surface, vertical boards, deep matte black colour contrasting with natural oak window frames and a green meadow.",
+    "sourceName": null,
+    "sourceUrl": null
+  },
+  {
+    "kind": "materiaal",
+    "name": "Wit stucwerk op buitengevelisolatie",
+    "category": "Gevel",
+    "supplier": null,
+    "description": "Fijn gestructureerde gevelpleister in wit of gebroken wit, aangebracht op isolatie. Geeft strakke volumes en hoort bij modernistische en mediterrane referenties.",
+    "prompt": "Smooth white rendered facade with fine mineral texture, sharp corners, dark slender window frames, deep shadows on crisp cubic volumes under a clear sky.",
+    "sourceName": null,
+    "sourceUrl": null
+  },
+  {
+    "kind": "materiaal",
+    "name": "Holonite raamdorpels en muurafdekkers",
+    "category": "Gevel",
+    "supplier": "Holonite",
+    "description": "Afwerkelementen van composietsteen zoals raamdorpels, muurafdekkers, spekbanden en gevelplinten, in verschillende kleuren en texturen. Zorgt voor strakke, onderhoudsarme details in metselwerkgevels.",
+    "prompt": "Brick facade detail with slim anthracite composite stone window sills and wall copings, straight clean lines, light horizontal stone bands between courses of red brick.",
+    "sourceName": "Holonite",
+    "sourceUrl": "https://www.holonite.nl/"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Siermetselwerk met rollagen en verspringend verband",
+    "category": "Gevel",
+    "supplier": null,
+    "description": "Metselwerk met accenten zoals rollagen, staand verband en uitkragende of terugliggende stenen. Brengt reliëf en ambacht in de gevel bij jaren-30- en Amsterdamse School-referenties.",
+    "prompt": "Decorative brickwork with soldier courses above windows, projecting brick patterns, vertical stack-bond panels and recessed bands, in brown-purple brick with deep shadow relief.",
+    "sourceName": null,
+    "sourceUrl": null
+  },
+  {
+    "kind": "materiaal",
+    "name": "Aluminium gevelcassettes, brons geanodiseerd",
+    "category": "Gevel",
+    "supplier": null,
+    "description": "Vlakke metalen cassettes met een bronskleurige anodiseerlaag die van kleur verandert met het licht. Voor stedelijke appartementengebouwen, entrees en opbouwen.",
+    "prompt": "Facade of flat bronze anodised aluminium cassette panels with soft metallic sheen, fine vertical joints, folded edges around tall windows, reflecting warm evening light.",
+    "sourceName": null,
+    "sourceUrl": null
+  },
+  {
+    "kind": "materiaal",
+    "name": "Keramische holle dakpan, klassiek Hollands",
+    "category": "Dak",
+    "supplier": "Wienerberger",
+    "description": "Gebakken holle dakpan in het traditionele Nederlandse model, in rood, blauw gesmoord of zwart geglazuurd. De vanzelfsprekende keuze voor kappen in jaren-30- en dorpse architectuur.",
+    "prompt": "Pitched roof with traditional curved clay pantiles in natural orange-red, gentle wavy rows, clay ridge tiles, slight colour variation and a brick chimney.",
+    "sourceName": "Wienerberger",
+    "sourceUrl": "https://www.wienerberger.nl/producten/dak.html"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Vlakke keramische dakpan, antraciet",
+    "category": "Dak",
+    "supplier": "Wienerberger",
+    "description": "Vlakke gebakken dakpan met een strak, leiachtig dakbeeld in donkere engobe. Past bij moderne kappen en bij daken die doorlopen in de gevel.",
+    "prompt": "Steep roof with flat ceramic tiles in matte anthracite, straight tight lines, hidden gutter, tiles continuing down the upper facade, minimalist modern roofscape.",
+    "sourceName": "Wienerberger",
+    "sourceUrl": "https://www.wienerberger.nl/producten/dak.html"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Monier betondakpan",
+    "category": "Dak",
+    "supplier": "BMI Monier",
+    "description": "Betonnen dakpan met een toplaag die vuil en algen tegengaat en de kleur vasthoudt. Economische keuze voor grote series rijwoningen.",
+    "prompt": "Gabled roof with uniform concrete roof tiles in dark grey, regular low-profile waves, clean ridge line and integrated black solar panels on terraced houses.",
+    "sourceName": "BMI Group",
+    "sourceUrl": "https://www.bmigroup.com/nl/"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Cedral vezelcement leien",
+    "category": "Dak",
+    "supplier": "Etex (Cedral)",
+    "description": "Dunne leien van vezelcement voor hellende daken en gevels, met een vlak en egaal beeld. Lichter dan natuurleien en geschikt voor strakke kappen.",
+    "prompt": "Pitched roof covered with thin rectangular fibre cement slates in blue-black, smooth even surface, precise overlapping pattern, sharp zinc ridge and verge details.",
+    "sourceName": "Etex Fibre Cement",
+    "sourceUrl": "https://www.etexfibrecement.com/nl-nl/products/slates/"
+  },
+  {
+    "kind": "materiaal",
+    "name": "VMZINC titaanzink, voorgepatineerd",
+    "category": "Dak",
+    "supplier": "VM Building Solutions",
+    "description": "Titaanzink voor dak, gevel en hemelwaterafvoer in voorgepatineerde oppervlakken, van lichtgrijs tot antraciet. Buigzaam materiaal voor kappen, dakkapellen en goten met een ambachtelijke detaillering.",
+    "prompt": "Roof and dormers clad in pre-weathered grey zinc with vertical standing seams, soft matte patina, folded edges, matching zinc gutters and round downpipes.",
+    "sourceName": "VMZINC",
+    "sourceUrl": "https://www.vmzinc.com/nl-nl/homepage"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Rieten kap",
+    "category": "Dak",
+    "supplier": null,
+    "description": "Dakbedekking van riet met een dikke, zacht afgeronde dakrand en een nok van pannen of vorsten. Voor landelijke woningen en villa's waar een natuurlijke, streekeigen kap gevraagd wordt.",
+    "prompt": "Thick thatched reed roof in golden-brown with softly rounded eaves, deep overhang, clay ridge tiles and an eyebrow dormer on a rural house.",
+    "sourceName": null,
+    "sourceUrl": null
+  },
+  {
+    "kind": "materiaal",
+    "name": "Zonnepanelen indak, volledig zwart",
+    "category": "Dak",
+    "supplier": null,
+    "description": "Zonnepanelen die in het dakvlak zijn opgenomen in plaats van erop gelegd, met zwarte cellen en randen. Geeft een rustig dakbeeld bij energieneutrale woningen.",
+    "prompt": "Roof plane with flush integrated all-black solar panels forming one continuous dark surface, slim black flashing, no visible mounting rails, surrounded by dark tiles.",
+    "sourceName": null,
+    "sourceUrl": null
+  },
+  {
+    "kind": "materiaal",
+    "name": "Reynaers SlimLine 38 aluminium kozijnen",
+    "category": "Kozijnen",
+    "supplier": "Reynaers Aluminium",
+    "description": "Aluminium raam- en deursysteem met zeer smalle profielen dat het beeld van stalen kozijnen benadert. Voor industriële en jaren-30-referenties en bij renovatie met staallook.",
+    "prompt": "Slender black aluminium window frames with steel-look profiles and thin glazing bars dividing the glass into small panes, set in a brick facade.",
+    "sourceName": "Reynaers Aluminium",
+    "sourceUrl": "https://www.reynaers.nl/"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Reynaers HiFinity schuifpui",
+    "category": "Kozijnen",
+    "supplier": "Reynaers Aluminium",
+    "description": "Aluminium schuifsysteem met minimale zichtbare profielen en grote glasvlakken. Te kiezen voor woonkamers en penthouses waar binnen en buiten in elkaar moeten overlopen.",
+    "prompt": "Floor-to-ceiling glass sliding doors with nearly invisible slim aluminium frames, wide panes opening a living room to a terrace, flush threshold, reflections of garden greenery.",
+    "sourceName": "Reynaers Aluminium",
+    "sourceUrl": "https://www.reynaers.nl/"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Schüco kunststof kozijnen",
+    "category": "Kozijnen",
+    "supplier": "Schüco",
+    "description": "Kunststof raam- en deursystemen met weinig onderhoud en goede isolatie. Gangbaar in betaalbare rijwoningen en huurwoningen.",
+    "prompt": "White low-maintenance window frames with slightly broader profiles, tilt-and-turn casement windows with triple glazing in a red brick terraced house facade.",
+    "sourceName": "Schüco",
+    "sourceUrl": "https://www.schueco.com/nl"
+  },
+  {
+    "kind": "materiaal",
+    "name": "VELUX dakramen en daglichtsystemen",
+    "category": "Kozijnen",
+    "supplier": "VELUX",
+    "description": "Dakramen als enkel venster of in combinaties naast en boven elkaar, plus balkonvensters en dakkapellen. Voor bruikbare zolders en daglicht diep in de woning.",
+    "prompt": "Pitched tiled roof with a group of three roof windows side by side, slim dark frames flush with the tiles, daylight glowing from the attic room.",
+    "sourceName": "VELUX",
+    "sourceUrl": "https://www.velux.nl/producten/dakramen"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Houten kozijnen wit met roedeverdeling",
+    "category": "Kozijnen",
+    "supplier": null,
+    "description": "Geschilderde houten kozijnen met bovenlichten en roeden, eventueel met glas-in-lood. Hoort bij jaren-30- en neo-traditionele architectuur.",
+    "prompt": "White painted timber window frames with small-paned upper lights and glazing bars, dark green opening sashes, stone sill, set in brown brick with a soldier course above.",
+    "sourceName": null,
+    "sourceUrl": null
+  },
+  {
+    "kind": "materiaal",
+    "name": "Gebakken straatklinkers",
+    "category": "Bestrating",
+    "supplier": "Vandersanden",
+    "description": "Straatbakstenen van gebakken klei in rode, bruine en paarse nuances, kleurvast en fraai verouderend. Voor woonstraten, hofjes en pleinen met een dorps of historisch karakter.",
+    "prompt": "Street paved with fired clay pavers in mixed red-brown and purple tones, herringbone pattern, slightly worn edges, narrow sand joints, wet sheen after rain.",
+    "sourceName": "Vandersanden",
+    "sourceUrl": "https://www.vandersanden.com/nl-nl"
+  },
+  {
+    "kind": "materiaal",
+    "name": "MBI GeoSteen kasseibestrating",
+    "category": "Bestrating",
+    "supplier": "MBI",
+    "description": "Bestratingssteen met het uiterlijk van kasseien, toegepast in woonwijken en op erven. Te kiezen voor een autoluwe straat of oprit met een natuursteenachtige sfeer.",
+    "prompt": "Residential lane paved with small cobble-like stones in mottled grey and anthracite, linear laying pattern, tumbled edges, flush kerbs and planted verges.",
+    "sourceName": "MBI",
+    "sourceUrl": "https://www.mbi.nl/"
+  },
+  {
+    "kind": "materiaal",
+    "name": "MBI GeoCeramica terrastegels",
+    "category": "Bestrating",
+    "supplier": "MBI",
+    "description": "Keramische buitentegels in onder meer zilvergrijze betonlook voor terrassen en tuinen. Strak en vlekbestendig, passend bij moderne woningen en daktuinen.",
+    "prompt": "Garden terrace with large-format ceramic tiles in silver-grey concrete look, tight straight joints, matte surface, lounge furniture and ornamental grasses along the edge.",
+    "sourceName": "MBI",
+    "sourceUrl": "https://www.mbi.nl/"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Waterpasserende betonbestrating",
+    "category": "Bestrating",
+    "supplier": "Struyk Verwo Infra",
+    "description": "Betonstenen en tegels met verbrede voegen of openingen waardoor regenwater in de bodem zakt. Voor klimaatadaptieve woonstraten en parkeervakken.",
+    "prompt": "Street surface of grey concrete pavers with wide gravel-filled joints for drainage, subtle mix of light and dark grey shades, flush with planted rain gardens.",
+    "sourceName": "Struyk Verwo Infra",
+    "sourceUrl": "https://www.struykverwoinfra.nl/"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Grasbetonstenen voor parkeren",
+    "category": "Bestrating",
+    "supplier": "Struyk Verwo Infra",
+    "description": "Groendoorlatende betonstenen met openingen waarin gras groeit, zodat parkeerplaatsen groen ogen en water doorlaten. Geschikt voor parkeerhoven en bezoekersparkeren.",
+    "prompt": "Parking bays made of open concrete grid pavers with grass growing through the openings, green striped appearance, concrete edging and a hedge behind.",
+    "sourceName": "Struyk Verwo Infra",
+    "sourceUrl": "https://www.struykverwoinfra.nl/"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Halfverharding van gebroken grind",
+    "category": "Bestrating",
+    "supplier": null,
+    "description": "Gebonden laag van fijn gebroken steen in zand- of okertint voor paden en binnenhoven. Geeft een informele, parkachtige sfeer en laat water door.",
+    "prompt": "Courtyard path of compacted fine gravel in warm ochre-sand colour, soft edges bordered by corten steel strips, benches and multi-stem trees casting shadows.",
+    "sourceName": null,
+    "sourceUrl": null
+  },
+  {
+    "kind": "materiaal",
+    "name": "Derix X-LAM kruislaaghout (CLT)",
+    "category": "Constructie",
+    "supplier": "Derix",
+    "description": "Massieve wand- en vloerelementen van kruislings verlijmde houtlagen voor woningen, appartementen en optoppingen. Te kiezen voor een biobased casco dat in het interieur zichtbaar mag blijven.",
+    "prompt": "Interior with exposed cross-laminated timber walls and ceiling in light spruce, visible panel joints and wood grain, large window, minimalist warm atmosphere.",
+    "sourceName": "Derix",
+    "sourceUrl": "https://www.derix.de/nl/"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Derix gelamineerde houten liggers en kolommen",
+    "category": "Constructie",
+    "supplier": "Derix",
+    "description": "Gelamineerd hout voor primaire en secundaire draagconstructies en kolommen. Voor grote overspanningen, luifels en zichtbare houten skeletten in appartementengebouwen.",
+    "prompt": "Exposed glued laminated timber beams and columns forming a structural frame, honey-coloured wood with fine lamination lines, steel connectors, glass infill and a timber ceiling.",
+    "sourceName": "Derix",
+    "sourceUrl": "https://www.derix.de/nl/"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Houtskeletbouwelementen",
+    "category": "Constructie",
+    "supplier": null,
+    "description": "Geprefabriceerde wand- en dakelementen met een houten stijl- en regelwerk gevuld met isolatie. Licht en snel te monteren; de basis van veel conceptwoningen.",
+    "prompt": "Construction scene of prefabricated timber-frame wall panels being craned into place, visible studs and sheathing boards, insulation layers, partly finished house under a blue sky.",
+    "sourceName": null,
+    "sourceUrl": null
+  },
+  {
+    "kind": "materiaal",
+    "name": "Prefab betonnen casco met zichtbeton",
+    "category": "Constructie",
+    "supplier": null,
+    "description": "Dragende wanden, vloeren en balkonplaten van geprefabriceerd beton, deels in het zicht gelaten. Voor gestapelde bouw met een robuuste uitstraling en goede geluidsisolatie.",
+    "prompt": "Apartment building with exposed smooth precast concrete balcony slabs and columns in light grey, crisp edges, fine formwork joints, contrasted with warm timber infill.",
+    "sourceName": null,
+    "sourceUrl": null
+  },
+  {
+    "kind": "materiaal",
+    "name": "Stalen balkons en galerijen",
+    "category": "Constructie",
+    "supplier": null,
+    "description": "Voorgehangen balkons en galerijen van gecoat of verzinkt staal met spijlenhekwerk. Licht van beeld en passend bij industriële en hedendaagse stedelijke blokken.",
+    "prompt": "Slender black powder-coated steel balconies hung from a brick facade, vertical bar railings, thin floor edges, steel tie rods and potted plants on each balcony.",
+    "sourceName": null,
+    "sourceUrl": null
+  },
+  {
+    "kind": "materiaal",
+    "name": "Sempergreen sedumdak",
+    "category": "Groen",
+    "supplier": "Sempergreen",
+    "description": "Voorgekweekte vegetatiematten met sedum die direct een groen dak opleveren, ook in varianten voor waterberging, bloemrijke beplanting en combinatie met zonnepanelen. Voor platte daken van woningen, bergingen en appartementen.",
+    "prompt": "Flat roof covered with low sedum vegetation in green, red and yellow patches, gravel border along the parapet, rows of solar panels above the plants.",
+    "sourceName": "Sempergreen",
+    "sourceUrl": "https://www.sempergreen.com/nl"
+  },
+  {
+    "kind": "materiaal",
+    "name": "SemperGreenwall Outdoor groene gevel",
+    "category": "Groen",
+    "supplier": "Sempergreen",
+    "description": "Modulair prefab systeem waarmee een buitengevel volledig met planten wordt bekleed. Te kiezen voor blinde gevels, parkeergarages en entrees waar groen op hoogte gewenst is.",
+    "prompt": "Blind end wall fully covered with a lush vertical garden of ferns, grasses and flowering perennials in dense patterns, framed by dark metal edging.",
+    "sourceName": "Sempergreen",
+    "sourceUrl": "https://www.sempergreen.com/nl"
+  },
+  {
+    "kind": "materiaal",
+    "name": "Beukenhaag als erfafscheiding",
+    "category": "Groen",
+    "supplier": null,
+    "description": "Geschoren haag die voortuinen begrenst en in de winter het bruine blad houdt. Zorgt voor een eenduidig, groen straatbeeld in tuindorp- en jaren-30-wijken.",
+    "prompt": "Neatly clipped beech hedges about one metre high lining front gardens along a residential street, fresh green leaves, brick gate posts and wooden garden gates.",
+    "sourceName": null,
+    "sourceUrl": null
+  },
+  {
+    "kind": "materiaal",
+    "name": "Wadi met inheemse beplanting",
+    "category": "Groen",
+    "supplier": null,
+    "description": "Verlaagde groenstrook die regenwater opvangt en laat infiltreren, beplant met grassen en inheemse vaste planten. Voor klimaatadaptieve buurten met natuurlijke speelaanleidingen.",
+    "prompt": "Shallow planted swale between houses with tall native grasses, wildflowers and willow, stepping stones and a small timber bridge, water glistening after rainfall.",
+    "sourceName": null,
+    "sourceUrl": null
+  },
+  {
+    "kind": "architectuur",
+    "name": "Amsterdamse School",
+    "category": "Traditioneel",
+    "supplier": null,
+    "description": "Expressieve baksteenarchitectuur uit de jaren tien en twintig met plastische gevels, laddervensters en steile daken. Te kiezen voor stedelijke blokken die ambacht en beeldhouwende vormen moeten tonen.",
+    "prompt": "Expressive brick residential block with sculptural curved corners, ladder windows with horizontal glazing bars, steep tiled roofs, small turrets, decorative brickwork and carved stone accents.",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://nl.wikipedia.org/wiki/Amsterdamse_School_(bouwstijl)"
+  },
+  {
+    "kind": "architectuur",
+    "name": "Jaren-30-stijl",
+    "category": "Traditioneel",
+    "supplier": null,
+    "description": "Geliefde woningstijl met donkere baksteen, brede overstekken, erkers en glas-in-loodbovenlichten, vaak als twee-onder-een-kap. Voor koopwoningen waar herkenbaarheid en degelijkheid vooropstaan.",
+    "prompt": "Semi-detached 1930s-style houses in brown-red brick, deep roof overhangs with white fascia, bay windows, stained-glass upper lights, tiled hipped roofs and brick chimneys.",
+    "sourceName": null,
+    "sourceUrl": null
+  },
+  {
+    "kind": "architectuur",
+    "name": "Delftse School",
+    "category": "Traditioneel",
+    "supplier": null,
+    "description": "Sobere traditionalistische stijl uit circa 1925–1955 met bakstenen gevels, hoge steile pannendaken tussen topgevels en natuursteen op constructieve punten. Past bij dorpse uitbreidingen en ingetogen woonstraten.",
+    "prompt": "Sober brick houses with tall steep tiled roofs between gable ends, wide white window frames, light-coloured bay windows, natural stone lintels and green hedges.",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://nl.wikipedia.org/wiki/Delftse_School"
+  },
+  {
+    "kind": "architectuur",
+    "name": "Nieuwe Haagse School",
+    "category": "Stedelijk",
+    "supplier": null,
+    "description": "Stijl uit het interbellum met kubistische vormen, sterke horizontale lijnen, overstekende daken, brede erkers en loggia's. Bruikbaar voor statige stadswoningen en portiekblokken met een verfijnde baksteendetaillering.",
+    "prompt": "Cubist brick townhouses with strong horizontal lines, overhanging flat roof edges, wide bay windows, loggias, canopies above front doors, recessed joints and tall chimneys as vertical accents.",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://nl.wikipedia.org/wiki/Nieuwe_Haagse_School_(bouwstijl)"
+  },
+  {
+    "kind": "architectuur",
+    "name": "Nieuwe Bouwen (nieuwe zakelijkheid)",
+    "category": "Modern",
+    "supplier": null,
+    "description": "Functionalistische stroming van circa 1915 tot 1960 zonder ornament, met zuivere geometrische volumes, veel glas en nadruk op licht en lucht. Voor strakke witte woningen en strokenbouw.",
+    "prompt": "White functionalist housing with pure geometric volumes, flat roofs, long horizontal steel-framed window strips, slender columns, cantilevered balconies with tubular railings and primary colour accents.",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://nl.wikipedia.org/wiki/Nieuwe_Bouwen"
+  },
+  {
+    "kind": "architectuur",
+    "name": "Bossche School",
+    "category": "Traditioneel",
+    "supplier": null,
+    "description": "Naoorlogse stroming uit 's-Hertogenbosch met diep liggende vensters, gekeimde of vol gevoegde bakstenen muren en een sterke maatvoering. Voor rustige, bijna kloosterachtige woongebouwen.",
+    "prompt": "Austere brick building with cement-washed pale walls, deeply recessed windows showing thick reveals, exposed concrete lintels, flat roof edged with a row of clay tiles.",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://nl.wikipedia.org/wiki/Bossche_School"
+  },
+  {
+    "kind": "architectuur",
+    "name": "Structuralisme",
+    "category": "Modern",
+    "supplier": null,
+    "description": "Stroming uit de jaren zestig en zeventig die gebouwen opbouwt uit kleine, herhaalde eenheden op menselijke maat binnen een raster. Voor woonclusters waar ontmoeting en kleinschaligheid centraal staan.",
+    "prompt": "Housing cluster of repeated small cubic units in a geometric grid, concrete frames with brick and glass-block infill, stepped terraces, covered walkways and intimate shared courtyards.",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://nl.wikipedia.org/wiki/Structuralisme_(architectuur)"
+  },
+  {
+    "kind": "architectuur",
+    "name": "Wederopbouw",
+    "category": "Modern",
+    "supplier": null,
+    "description": "Woningbouw van na 1945 met industriële bouwmethoden, eenvoudige portiekflats en rijwoningen in open verkaveling. Als referentie bij vernieuwing van naoorlogse wijken.",
+    "prompt": "Post-war housing with four-storey walk-up flats in yellow brick, concrete balcony slabs, steel-framed windows, shallow pitched roofs and open lawns with mature trees between blocks.",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://nl.wikipedia.org/wiki/Wederopbouwarchitectuur"
+  },
+  {
+    "kind": "architectuur",
+    "name": "Tuindorp",
+    "category": "Landelijk",
+    "supplier": null,
+    "description": "Wijkopzet naar het tuinstadmodel, vooral toegepast tussen 1900 en 1925, met een besloten en intieme sfeer, lage woningen en veel groen. Voor buurten met een dorps karakter aan de rand van de stad.",
+    "prompt": "Garden village street with low brick cottages in short rows, large tiled roofs with dormers, white woodwork, front gardens with hedges and a small green square.",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://nl.wikipedia.org/wiki/Tuinstad"
+  },
+  {
+    "kind": "architectuur",
+    "name": "Hofje",
+    "category": "Stedelijk",
+    "supplier": null,
+    "description": "Kleine woningen rond een gezamenlijke binnentuin, bereikbaar via een of twee poorten. Geschikt voor seniorenwoningen en collectieve woonvormen waar beslotenheid en ontmoeting gewenst zijn.",
+    "prompt": "Enclosed courtyard with small brick houses around a shared garden, arched gateway entrance, low tiled roofs, benches, a central lawn with a water pump and flower borders.",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://nl.wikipedia.org/wiki/Hofje"
+  },
+  {
+    "kind": "architectuur",
+    "name": "Grachtenpand",
+    "category": "Stedelijk",
+    "supplier": null,
+    "description": "Hoge, smalle en diepe stadshuizen met trap-, hals-, klok- of lijstgevels en een bordes. Als referentie voor individuele stadswoningen aan kades en water.",
+    "prompt": "Row of tall narrow canal houses with varied stepped, neck and bell gables, brick facades, large white sash windows, stone stoops, hoisting beams and water in front.",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://nl.wikipedia.org/wiki/Grachtenpand"
+  },
+  {
+    "kind": "architectuur",
+    "name": "Neo-traditioneel",
+    "category": "Traditioneel",
+    "supplier": null,
+    "description": "Hedendaags traditionalisme sinds circa 1990 dat teruggrijpt op vooroorlogse voorbeelden: baksteen, verticale ramen, kappen en schoorstenen. Voor nieuwe wijken die als historisch stadje of dorp moeten ogen.",
+    "prompt": "New-built townhouses styled as a historic Dutch town, varied brick facades with vertical windows, gabled tiled roofs, chimneys, small gateways to inner courts and a canal.",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://nl.wikipedia.org/wiki/Traditionalisme_(architectuur)"
+  },
+  {
+    "kind": "architectuur",
+    "name": "Schuurwoning",
+    "category": "Landelijk",
+    "supplier": null,
+    "description": "Woning in de vorm van een eenvoudige schuur met zadeldak zonder overstek, vaak met zwart hout en grote glasvlakken. Voor landelijke kavels en dorpsranden.",
+    "prompt": "Modern barn house with simple elongated volume, steep gabled roof without overhang, black vertical timber cladding, fully glazed gable end, standing seam roof, meadow setting.",
+    "sourceName": null,
+    "sourceUrl": null
+  },
+  {
+    "kind": "architectuur",
+    "name": "Stolp",
+    "category": "Landelijk",
+    "supplier": null,
+    "description": "Noord-Hollands boerderijtype met een vierkante plattegrond onder een hoog piramidedak, vaak met riet en een pannen spiegel. Als vormreferentie voor woongebouwen en appartementen in polderlandschap.",
+    "prompt": "Square farmhouse-shaped building under a tall pyramid roof, thatched with a panel of glossy black tiles, brick walls, large recessed barn doors, flat polder landscape.",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://nl.wikipedia.org/wiki/Stolpboerderij"
+  },
+  {
+    "kind": "architectuur",
+    "name": "Biobased houtbouw",
+    "category": "Modern",
+    "supplier": null,
+    "description": "Eigentijdse architectuur waarin de houten constructie en biobased gevelmaterialen het beeld bepalen. Voor projecten met een duidelijke duurzaamheidsambitie en een warme, natuurlijke uitstraling.",
+    "prompt": "Contemporary timber housing with exposed wooden structure, natural wood cladding in vertical slats, green roofs, large windows with timber frames, wooden balconies and lush natural planting.",
+    "sourceName": null,
+    "sourceUrl": null
+  },
+  {
+    "kind": "architectuur",
+    "name": "Industrieel",
+    "category": "Stedelijk",
+    "supplier": null,
+    "description": "Stijl ontleend aan pakhuizen en fabrieken: donkere baksteen, grote stalen ramen met roeden, zichtbaar staal en hoge verdiepingen. Voor lofts en stedelijke herontwikkeling van haven- en spoorzones.",
+    "prompt": "Loft apartment building inspired by warehouses, dark brick facade, large black steel windows with small panes, exposed steel beams, sawtooth roof section and a quayside setting.",
+    "sourceName": null,
+    "sourceUrl": null
+  },
+  {
+    "kind": "architectuur",
+    "name": "Woonerf jaren 70",
+    "category": "Landelijk",
+    "supplier": null,
+    "description": "Kleinschalige wijkopzet uit circa 1970–1985 met grondgebonden woningen aan hofjes en erven, veel openbaar groen en weinig verkeer. Als referentie voor informele, kindvriendelijke buurten.",
+    "prompt": "1970s woonerf with low brick terraced houses with staggered facades, brown-stained wood panels, shed roofs, shared brick-paved courtyard without kerbs, mature trees and playing children.",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://nl.wikipedia.org/wiki/Bloemkoolwijk"
+  }
+]

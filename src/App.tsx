@@ -67,6 +67,12 @@ export default function App() {
                 </div>
               </div>
             </div>
+            <a
+              href="/projecten"
+              className="mt-3 block rounded-md border border-black/10 bg-white px-3 py-2 text-xs hover:border-moss"
+            >
+              Ontwerpstudio: projecten en bibliotheek →
+            </a>
             <div className="mt-4 rounded-lg bg-white p-3 border border-black/5">
               <div className="text-[10px] uppercase tracking-widest text-ink/50">
                 Project
