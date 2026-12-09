@@ -1,7 +1,8 @@
 import type { StylePreset, Scene } from "../data/styles";
 import { project } from "../data/project";
+import { VIEWPOINTS } from "../data/viewpoints";
 
-const PROJECT_BLURB = `"${project.name}" by Dutch developer Blauwhoed: six low-rise apartment buildings of three storeys with FLAT roofs, vertical timber cladding and stepped volumes with a central gallery, arranged around a central green courtyard with a communal building (WIJK gebouw), small timber sheds and a car park along one edge, in flat Dutch polder landscape.`;
+const PROJECT_BLURB = `"${project.name}" by Dutch developer Blauwhoed: six low-rise apartment buildings of three storeys with FLAT grey-green roofs (sedum), vertical timber cladding and stepped volumes with a central gallery, arranged around a central green courtyard with a communal building (WIJK gebouw), small timber sheds and a car park along one edge, in flat Dutch polder landscape.`;
 
 const NEGATIVES =
   "Strict negative constraints: NO pitched, gabled or shed roofs, NO extra or missing buildings, NO added storeys, extensions or canopies, NO text, NO logos, NO captions, NO labels, NO arrows, NO watermark.";
@@ -14,7 +15,7 @@ function editPrompt(style: StylePreset, scene: Scene): string {
   return [
     `Edit the attached image, ${subject} of ${PROJECT_BLURB}`,
     `The result must look like a real, tack-sharp drone photograph taken with a full-frame camera, not a 3D render or an upscaled screenshot. The input is soft and washed out: resolve it into crisp detail, with individual timber boards, window frames, glass reflections, balcony railings, roof surface texture, separate leaves and grass, hard clean edges, deep focus, natural contrast and rich true-to-life colour. No haze, blur, noise or painterly smoothing.`,
-    `This is a photorealistic re-lighting and styling pass, not a new design. Keep the exact camera position, focal length, framing and perspective. Do not zoom, rotate or move to ground level. Every building, shed, roof outline, window, balcony, road, path, ditch, field boundary and parking bay must stay at the same pixel position with the same shape and size. Refine surfaces and detail but add no new structures.`,
+    `This is a photorealistic re-lighting and styling pass, not a new design. Keep the exact camera position, focal length, framing and perspective. Do not zoom, rotate or move. Every building, shed, roof outline, window, balcony, road, path, ditch, field boundary and parking bay must stay at the same pixel position with the same shape and size. Refine surfaces and detail but add no new structures.`,
     `Change only light, sky tones, season, weather, the colour and density of low planting, and add small people or loose objects on existing open ground, at the correct scale for this height.`,
     `Scene: ${scene.text}. Mood: "${style.name}", ${style.vibe}, for ${style.audience}.`,
     `Remove any logo or text label.`,
@@ -22,8 +23,20 @@ function editPrompt(style: StylePreset, scene: Scene): string {
   ].join(" ");
 }
 
+function groundPrompt(style: StylePreset, scene: Scene): string {
+  const vp = VIEWPOINTS[scene.viewpoint!];
+  return [
+    `Generate a single photorealistic, tack-sharp photograph of ${PROJECT_BLURB}`,
+    `CAMERA: ${vp.text}`,
+    `The first attached image is a 3D aerial view of the whole development and the second is an enlarged detail of the area around the camera. They are binding for architecture and layout: building shapes, three storeys, flat grey-green roofs, vertical timber cladding, balcony and window rhythm, and the positions of paths, lawns and sheds. Reconstruct the view from this camera position consistent with those images. Invent nothing structural: no extra buildings, extra storeys, canopies or pitched roofs. Ignore any logo, label or colour coding in the images.`,
+    `SUBJECT AND THEME: ${scene.text}. This is the focus of the image. Place the people, activity and props in the foreground and make the theme "${style.name}" (${style.vibe}, for ${style.audience}) unmistakable through them, the planting, the light and the colours. The architecture supports the scene and stays recognisably the same design.`,
+    `Real camera photograph: full-frame, 35 mm lens, shallow depth of field only in the immediate foreground, crisp materials (timber boards, glass reflections, leaves, gravel), natural contrast and true-to-life colour. No haze, blur or render look.`,
+    NEGATIVES,
+  ].join(" ");
+}
+
 export function buildEditPrompt(style: StylePreset, scene: Scene): string {
-  return editPrompt(style, scene);
+  return scene.viewpoint ? groundPrompt(style, scene) : editPrompt(style, scene);
 }
 
 export const buildPrompt = buildEditPrompt;

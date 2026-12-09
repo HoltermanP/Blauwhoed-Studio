@@ -13,17 +13,18 @@ type OpenAiImageResponse = {
 
 // 2560x1328 heeft de verhouding van de vogelvlucht-referentie.
 type Size = "1024x1024" | "2304x1536" | "2560x1328";
-type Quality = "low" | "medium" | "high" | "xhigh" | "auto";
+type Quality = "low" | "medium" | "high" | "xhigh" | "max" | "auto";
 
 // JPEG houdt grote beelden onder de responslimiet van Vercel (4,5 MB).
 const OUTPUT_FORMAT = "jpeg";
-const OUTPUT_COMPRESSION = 92;
+const OUTPUT_COMPRESSION = 95;
 
 export type GenerationParams = {
   prompt: string;
   size?: Size;
   quality?: Quality;
   area?: string;
+  viewpoint?: string;
 };
 
 function getApiKey(): string {
@@ -95,7 +96,7 @@ export async function generateFromEdits(
   fd.append("model", IMAGE_MODEL);
   fd.append("prompt", params.prompt);
   fd.append("size", params.size ?? "2304x1536");
-  fd.append("quality", params.quality ?? "xhigh");
+  fd.append("quality", params.quality ?? "max");
   fd.append("output_format", OUTPUT_FORMAT);
   fd.append("output_compression", String(OUTPUT_COMPRESSION));
   fd.append("n", "1");

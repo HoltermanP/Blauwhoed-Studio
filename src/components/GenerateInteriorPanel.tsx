@@ -44,7 +44,7 @@ export function GenerateInteriorPanel({ open, onClose, style, library }: Props) 
       const prompt = buildInteriorPrompt(style, type);
       const result = await generateInterior(interiorKey(style.id, code), prompt, {
         size: "2304x1536",
-        quality: "xhigh",
+        quality: "max",
       });
       await library.saveInterior(style.id, code, {
         dataUrl: result.dataUrl,
@@ -103,7 +103,7 @@ export function GenerateInteriorPanel({ open, onClose, style, library }: Props) 
               deze stijl. Elk beeld toont de woonkamer + open keuken van het betreffende
               woningtype, ingericht voor {style.audience.toLowerCase()} in de sfeer{" "}
               <span className="font-semibold">{style.vibe.toLowerCase()}</span>. Output:{" "}
-              <code className="text-[12px]">gpt-image-2.6-sunburst</code> xhigh, 2304×1536.
+              <code className="text-[12px]">gpt-image-2.6-sunburst</code> max, 2304×1536.
             </p>
           </div>
           <button

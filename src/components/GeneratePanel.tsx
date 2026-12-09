@@ -43,7 +43,8 @@ export function GeneratePanel({ open, onClose, style, library }: Props) {
       const result = await generateImage(imageKey(style.id, i), prompt, {
         size: scene.kind === "aerial" ? "2560x1328" : "2304x1536",
         area: scene.area,
-        quality: "xhigh",
+        viewpoint: scene.viewpoint,
+        quality: "max",
       });
       await library.saveImage(style.id, i, {
         dataUrl: result.dataUrl,
@@ -100,9 +101,10 @@ export function GeneratePanel({ open, onClose, style, library }: Props) {
             <p className="text-sm text-ink/60 mt-1">
               {generatedCount} van {style.scenes.length} scenes gegenereerd. Elk beeld
               wordt door <code className="text-[12px]">gpt-image-2.6-sunburst</code> gemaakt op{" "}
-              <span className="font-semibold">xhigh</span> kwaliteit. Elke scene
-              is een bewerking van het Forma-sfeerbeeld of een uitsnede daarvan, met
-              hetzelfde camerastandpunt. Controleer de bebouwing voor je publiceert.
+              <span className="font-semibold">max</span> kwaliteit. De
+              vogelvlucht en de uitsneden bewerken het Forma-sfeerbeeld (zelfde camera).
+              De scenes op ooghoogte zijn nieuwe standpunten: daar leidt het model de
+              gevels af uit je tekeningen, dus de geometrie is een benadering.
             </p>
           </div>
           <button

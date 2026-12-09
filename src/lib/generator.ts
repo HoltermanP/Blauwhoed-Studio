@@ -9,7 +9,8 @@ export {
 export type GenerateOptions = {
   size?: "1024x1024" | "2304x1536" | "2560x1328";
   area?: string;
-  quality?: "low" | "medium" | "high" | "xhigh" | "auto";
+  viewpoint?: string;
+  quality?: "low" | "medium" | "high" | "xhigh" | "max" | "auto";
   signal?: AbortSignal;
 };
 
@@ -35,6 +36,7 @@ async function callApi(
       size: options.size,
       quality: options.quality,
       area: options.area,
+      viewpoint: options.viewpoint,
     }),
     signal: options.signal,
   });
