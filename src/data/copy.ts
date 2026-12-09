@@ -26,23 +26,23 @@ export const copy: Record<StyleId, StyleCopy> = {
     living:
       "Op de binnenring leren kinderen fietsen en op het plein voor het WIJK gebouw staat in de zomer de barbecue aan. Je kent de buren hier omdat je ze tegenkomt.",
     programme:
-      "Gezinnen vinden hun maat in de woningen van 57, 61 en 76 m², met twee of drie slaapkamers. De kleinere typen van 30 en 46 m² houden de wijk gemengd: er wonen ook starters en ouderen.",
+      "Gezinnen vinden hun maat in de woningen van 57, 61 en 76 m², met twee of drie slaapkamers. De kleinere typen van 30 en 46 m² houden de wijk gemengd.",
     typeLine:
-      "Slaapkamers en woonkamer liggen aan de gevel, met uitzicht op het groen; speelruimte vind je direct voor de deur.",
+      "De woonkamer ligt aan de gevel met uitzicht op het groen; speelruimte vind je direct voor de deur.",
     sfeer:
       "Kinderen in de pluktuin, een gezin op het balkon in de avondzon, buren op het plein. Zo kan een gewone zomerdag in de wijk eruitzien.",
     closing: {
       title: "Een wijk waar kinderen buiten spelen.",
-      text: "Buiten Gewoon Wijk is gemaakt voor wie ruimte wil zonder ver van anderen te wonen. Wilt u meer weten over de woningen? Neem contact op met het projectteam.",
+      text: "Buiten Gewoon Wijk is gemaakt voor wie ruimte wil zonder ver van anderen te wonen. Wil je meer weten over de woningen? Neem contact op met het projectteam.",
     },
   },
   jong: {
     story: [
       "Buiten Gewoon Wijk is een goede plek om te beginnen: 102 appartementen, van een studio van 30 m² tot een woning van 76 m², verdeeld over zes blokken rond een gedeelde hof.",
-      "Het WIJK gebouw is je extra kamer. Werken, koken voor tien man, een verjaardag vieren: het kan er allemaal. Op het plein is ruimte voor een festival en de fietsen staan in de bergingen bij de hof.",
+      "Het WIJK gebouw is je extra kamer, met gemeenschappelijke voorzieningen voor wat thuis niet past. Op het plein is ruimte voor een buurtfeest en de fietsen staan in de bergingen bij de hof.",
     ],
     living:
-      "Zomeravonden duren hier lang. Lichtsnoeren tussen de gevels, pizza aan lange tafels, een DJ op het plein. Wat je thuis niet kwijt kunt, doe je buiten.",
+      "Bij de fietsenberging staan de bakfietsen en er is altijd wel iemand om even mee te praten. Dat is het gemak van een gedeelde wijk: je loopt niemand voorbij.",
     programme:
       "De kleinste woning is 30 m², de grootste 76 m². Woon je alleen, dan zijn de studio en de woning van 46 m² de voor de hand liggende keuze. Wil je meer ruimte, dan zijn er drie grotere typen.",
     typeLine:
@@ -51,16 +51,16 @@ export const copy: Record<StyleId, StyleCopy> = {
       "Een werkochtend op het terras, bakfietsen bij de berging, een zomeravond onder de lichtsnoeren. Zo kan het leven in de wijk eruitzien.",
     closing: {
       title: "Jouw eerste eigen plek, met buren erbij.",
-      text: "Wie hier begint, woont meteen in een wijk waar iets te doen is. Wilt u meer weten over de woningen? Neem contact op met het projectteam.",
+      text: "Wie hier begint, woont meteen in een wijk waar iets te doen is. Wil je meer weten over de woningen? Neem contact op met het projectteam.",
     },
   },
   senioren: {
     story: [
-      "Rond de groene hof staan zes blokken van drie lagen. De wijk is overzichtelijk en autoluw: auto's staan aan de rand, binnen loop je rustig.",
-      "Het WIJK gebouw is de plek voor koffie, de krant of een concert. De pluktuin met kas is er voor wie graag buiten bezig is, ook als je het wat rustiger aan doet.",
+      "Rond de groene hof staan zes blokken van drie lagen. De wijk is overzichtelijk en autoluw: auto's staan aan de rand, binnen loopt u rustig.",
+      "Het WIJK gebouw is de plek voor koffie, de krant of een concert. De pluktuin met kas is er voor wie graag buiten bezig is, ook als u het wat rustiger aan doet.",
     ],
     living:
-      "Een wandeling over de paden, koffie bij het WIJK gebouw, een buurvrouw die de pluktuin verzorgt. De dag heeft hier een eigen ritme.",
+      "Een buurvrouw verzorgt de pluktuin, anderen kijken toe of helpen mee, daarna is er koffie bij het WIJK gebouw. De dag heeft hier een eigen ritme.",
     programme:
       "Van 30 tot 76 m². De kleinere typen van 30 en 46 m² zijn makkelijk te onderhouden; in de grotere is ruimte voor logees en kleinkinderen.",
     typeLine:
@@ -69,12 +69,12 @@ export const copy: Record<StyleId, StyleCopy> = {
       "Koffie in de ochtendzon, een wandeling met de rollator, een concert op het plein, kleinkinderen op bezoek. Zo kan een dag hier eruitzien.",
     closing: {
       title: "Een rustige plek om thuis te zijn.",
-      text: "In Buiten Gewoon Wijk woon je tussen mensen en toch in alle rust. Wilt u meer weten over de woningen? Neem contact op met het projectteam.",
+      text: "In Buiten Gewoon Wijk woont u tussen mensen en toch in alle rust. Wilt u meer weten over de woningen? Neem contact op met het projectteam.",
     },
   },
   stadswijk: {
     story: [
-      "Zes blokken, strak gezet in open polderlandschap. De houten gevels hebben een rustig ritme van ramen en balkons, en elk blok is van alle kanten even verzorgd: er is geen achterkant.",
+      "Zes blokken in open polderlandschap, los van elkaar gezet rond een hof. De houten gevels hebben een rustig ritme van ramen en balkons, en elk blok is van alle kanten even verzorgd: er is geen achterkant.",
       "Het is een ensemble. De blokken staan als gebouwen in een park, met het WIJK gebouw als middelpunt. Auto's staan aan de rand, zodat de hof vrij blijft voor wandelen, fietsen en licht.",
     ],
     living:
@@ -87,7 +87,7 @@ export const copy: Record<StyleId, StyleCopy> = {
       "Zonsondergang in de kozijnen, schaduwen op de gevel, een strakke entree in helder licht. Zo laat het ensemble zich zien.",
     closing: {
       title: "Architectuur waar je ook echt in woont.",
-      text: "Een scherp ontworpen wijk, met ruimte eromheen. Wilt u meer weten over de woningen? Neem contact op met het projectteam.",
+      text: "Een scherp ontworpen wijk, met ruimte eromheen. Wil je meer weten over de woningen? Neem contact op met het projectteam.",
     },
   },
   landelijk: {
@@ -105,7 +105,7 @@ export const copy: Record<StyleId, StyleCopy> = {
       "Open schuurdeuren, dauw op de bedden, een lange tafel op het erf, lichtjes tussen de bomen. Zo kan het leven hier eruitzien.",
     closing: {
       title: "Een erf om in te wonen.",
-      text: "Wonen tussen hout, gras en weiland, met buren die je kent. Wilt u meer weten over de woningen? Neem contact op met het projectteam.",
+      text: "Wonen tussen hout, gras en weiland, met buren die je kent. Wil je meer weten over de woningen? Neem contact op met het projectteam.",
     },
   },
   duurzaam: {
@@ -114,16 +114,16 @@ export const copy: Record<StyleId, StyleCopy> = {
       "De pluktuin, de bloemrijke bermen en de bomen rond de hof geven vlinders, bijen en vogels een plek. Voor wie hier woont is dat een tuin om naar te kijken, en iets om samen te onderhouden.",
     ],
     living:
-      "Regen over de hof, bijen in de berm, kinderen die insecten zoeken in het gras. Wie hier woont, ziet de seizoenen veranderen.",
+      "De dag begint hier vroeg, met de zon boven het WIJK gebouw. Dan zijn de vogels in de bomen rond de hof al druk. Wie hier woont, ziet de seizoenen veranderen.",
     programme:
-      "Vijf typen van 30 tot 76 m², voor verschillende huishoudens. Kleinere woningen gebruiken minder ruimte; de grotere bieden plek voor een gezin.",
+      "Vijf typen van 30 tot 76 m², voor verschillende huishoudens: van een studio tot een gezinswoning.",
     typeLine:
       "Licht aan de gevel, een balkon met uitzicht op het groen, en een indeling zonder verloren meters.",
     sfeer:
       "Regen over de hof, bijen op de bloei, sneeuw op de gevels, kinderen die het gras onderzoeken. Zo kan het door het jaar heen eruitzien.",
     closing: {
       title: "Een wijk die wat teruggeeft.",
-      text: "Wonen met oog voor wat er om je heen leeft. Wilt u meer weten over de woningen? Neem contact op met het projectteam.",
+      text: "Wonen met oog voor wat er om je heen leeft. Wil je meer weten over de woningen? Neem contact op met het projectteam.",
     },
   },
 };
@@ -135,6 +135,6 @@ export function describeType(code: string, size: number): string {
     return `Een studio van ${size} m²: woon- en slaapruimte met open keuken, een eigen badkamer en een balkon.`;
   const n = ["", "een", "twee", "drie"][bedrooms];
   const slaap = bedrooms === 1 ? "slaapkamer" : "slaapkamers";
-  const extra = bedrooms === 3 ? "een apart toilet" : "een berging";
+  const extra = bedrooms === 3 ? "een apart toilet, een berging" : "een berging";
   return `Een appartement van ${size} m² met ${n} ${slaap}, een woonkamer met keuken, een badkamer, ${extra} en een balkon.`;
 }

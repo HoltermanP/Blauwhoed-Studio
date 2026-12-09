@@ -115,8 +115,8 @@ export const styles: StylePreset[] = [
     texture: "dots",
     hero: {
       eyebrow: "Jouw eerste eigen plek",
-      title: "Start hier — samen, scherp geprijsd, dichtbij de stad",
-      sub: "60 compacte tot ruime appartementen vanaf 30 m², met een WIJK gebouw vol gedeelde voorzieningen.",
+      title: "Start hier — samen, met ruimte om je heen",
+      sub: "102 appartementen van 30 tot 76 m², met een WIJK gebouw vol gedeelde voorzieningen.",
     },
     bullets: [
       "WIJK gebouw: deelauto, klusplek, café",
@@ -199,11 +199,11 @@ export const styles: StylePreset[] = [
     hero: {
       eyebrow: "Architectuur op het platteland",
       title: "Een scherp ensemble van zes alzijdige blokken",
-      sub: "Strakke geveltaal, ruime balkons, een autovrij hart. Dichtbij stad én bos.",
+      sub: "Strakke geveltaal, ruime balkons, een autovrij hart, omringd door weiland.",
     },
     bullets: [
       "Zes alzijdige blokken — geen achterkanten",
-      "Hoogwaardige materialisatie: baksteen, staal, hout",
+      "Hoogwaardige materialisatie: hout, staal en glas",
       "Centraal parkeren onder de bomen",
       "Privé buitenruimte bij elk appartement",
     ],
@@ -241,10 +241,10 @@ export const styles: StylePreset[] = [
     hero: {
       eyebrow: "Een erf om in te wonen",
       title: "Een hedendaags boerenerf, ingebed in het polderlandschap",
-      sub: "Houten gevels, lage daken, een gedeelde moestuin. Dichtbij de stad maar met de geur van vers gemaaid gras.",
+      sub: "Houten gevels, platte daken, een gedeelde moestuin en schuren op het erf. Met de geur van vers gemaaid gras.",
     },
     bullets: [
-      "Houten gevels en lage daklijnen",
+      "Houten gevels, blokken van drie lagen",
       "Erfbeplanting met inheemse soorten",
       "Moestuin, kippenren en bijenkasten",
       "Een rustig erf, auto's aan de rand",
@@ -282,13 +282,13 @@ export const styles: StylePreset[] = [
     hero: {
       eyebrow: "Een wijk die teruggeeft aan het landschap",
       title: "Circulair, klimaatadaptief, en aantoonbaar biodivers",
-      sub: "Houtbouw, regenwater op het maaiveld, en 60% meer biodiversiteit dan een gangbare wijk.",
+      sub: "Houtbouw, regenwater dat op het maaiveld blijft en beplanting die het landschap versterkt.",
     },
     bullets: [
       "Houtbouw met biobased gevelafwerking",
       "Wadi's en greppels vangen al het regenwater",
       "Geen gas — collectief warmtenet op bodemenergie",
-      "+60% biodiversiteit door inheemse beplanting",
+      "Inheemse beplanting voor meer biodiversiteit",
     ],
     scenes: [
       { kind: "photo", viewpoint: "ringpad", text: "Regenbui over de groene hof, kinderen in laarzen" },
