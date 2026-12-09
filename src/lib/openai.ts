@@ -12,7 +12,7 @@ type OpenAiImageResponse = {
 };
 
 // 2560x1328 heeft de verhouding van de vogelvlucht-referentie.
-type Size = "1024x1024" | "2304x1536" | "2560x1328";
+type Size = "1024x1024" | "2304x1536" | "2560x1328" | "1536x2304" | "1920x1920";
 type Quality = "low" | "medium" | "high" | "xhigh" | "max" | "auto";
 
 // JPEG houdt grote beelden onder de responslimiet van Vercel (4,5 MB).
@@ -25,6 +25,8 @@ export type GenerationParams = {
   quality?: Quality;
   area?: string;
   viewpoint?: string;
+  /** Woningtype-code voor plattegronden. */
+  layout?: string;
 };
 
 function getApiKey(): string {

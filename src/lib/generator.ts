@@ -7,9 +7,10 @@ export {
 } from "./prompts";
 
 export type GenerateOptions = {
-  size?: "1024x1024" | "2304x1536" | "2560x1328";
+  size?: "1024x1024" | "2304x1536" | "2560x1328" | "1536x2304" | "1920x1920";
   area?: string;
   viewpoint?: string;
+  layout?: string;
   quality?: "low" | "medium" | "high" | "xhigh" | "max" | "auto";
   signal?: AbortSignal;
 };
@@ -37,6 +38,7 @@ async function callApi(
       quality: options.quality,
       area: options.area,
       viewpoint: options.viewpoint,
+      layout: options.layout,
     }),
     signal: options.signal,
   });

@@ -5,6 +5,7 @@ import type { StylePreset } from "../data/styles";
 import { project } from "../data/project";
 import { buildFloorPlanPrompt, generateFloorPlan } from "../lib/generator";
 import { floorKey } from "../lib/imageCache";
+import { layouts } from "../data/layouts";
 import type { ImageLibrary } from "../hooks/useImageLibrary";
 
 type Props = {
@@ -43,8 +44,9 @@ export function GenerateFloorPanel({ open, onClose, style, library }: Props) {
     try {
       const prompt = buildFloorPlanPrompt(style, type);
       const result = await generateFloorPlan(floorKey(style.id, code), prompt, {
-        size: "1024x1024",
-        quality: "high",
+        size: "1920x1920",
+        quality: "xhigh",
+        layout: code,
       });
       await library.saveFloor(style.id, code, {
         dataUrl: result.dataUrl,
@@ -102,8 +104,10 @@ export function GenerateFloorPanel({ open, onClose, style, library }: Props) {
               {generatedCount} van {project.programme.length} plattegronden gegenereerd
               voor deze stijl. Elke run produceert een 2D plattegrond (top-down,
               gelabelde ruimtes in NL) afgestemd op {style.audience.toLowerCase()}.
-              Plattegronden worden gegenereerd <span className="font-semibold">zonder</span>{" "}
-              de Forma 3D-referenties, anders forceert het model alsnog een renderlook.
+              De indeling per type
+              is vooraf ontworpen (alle ruimtes sluiten aan, slaapkamers via de hal, oppervlakten
+              tellen op); het model tekent die uit en verschuift niets. Het blijft een voorstel,
+              geen tekening van de architect.
             </p>
           </div>
           <button
@@ -160,7 +164,7 @@ export function GenerateFloorPanel({ open, onClose, style, library }: Props) {
                       <span>{p.units} woningen</span>
                     </div>
                     <div className="text-sm leading-snug mt-0.5">
-                      {layoutHint(p.size)}
+                      {layoutSummary(p.code)}
                     </div>
                     <div className="mt-1 text-[11px]">
                       {status === "idle" && existing && (
@@ -200,8 +204,8 @@ export function GenerateFloorPanel({ open, onClose, style, library }: Props) {
 
         <div className="px-6 py-4 border-t border-black/10 flex items-center justify-between">
           <div className="text-xs text-ink/55">
-            {selected.size} geselecteerd · OpenAI <code>gpt-image-2.6-sunburst</code>, 1024×1024,
-            high
+            {selected.size} geselecteerd · OpenAI <code>gpt-image-2.6-sunburst</code>, 1920×1920,
+            xhigh
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -225,9 +229,10 @@ export function GenerateFloorPanel({ open, onClose, style, library }: Props) {
   );
 }
 
-function layoutHint(size: number): string {
-  if (size <= 35) return "Studio — gecombineerde woonkamer/slaapkamer, open keuken";
-  if (size <= 50) return "1-kamer appartement — woonkamer, 1 slaapkamer, badkamer";
-  if (size <= 65) return "2-kamer appartement — woonkamer, 2 slaapkamers, balkon";
-  return "3-kamer gezinsappartement — ruime woonkamer, 3 slaapkamers, terras";
+function layoutSummary(code: string): string {
+  const rooms = layouts[code]?.rooms ?? [];
+  const bedrooms = rooms.filter((r) => r.id.startsWith("slaap")).length;
+  return bedrooms > 1
+    ? `${bedrooms} slaapkamers, woonkamer met keuken, badkamer, berging, balkon`
+    : "Woon- en slaapruimte, keuken, badkamer, balkon";
 }

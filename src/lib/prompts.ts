@@ -1,6 +1,7 @@
 import type { StylePreset, Scene } from "../data/styles";
 import { project } from "../data/project";
 import { VIEWPOINTS } from "../data/viewpoints";
+import { layouts, roomArea } from "../data/layouts";
 
 const PROJECT_BLURB = `"${project.name}" by Dutch developer Blauwhoed: six low-rise apartment buildings of three storeys with FLAT grey-green roofs (sedum), vertical timber cladding and stepped volumes with a central gallery, arranged around a central green courtyard with a communal building (WIJK gebouw), small timber sheds and a car park along one edge, in flat Dutch polder landscape.`;
 
@@ -51,15 +52,27 @@ export function buildFloorPlanPrompt(
   style: StylePreset,
   type: HousingType
 ): string {
-  const layout = describeLayout(type, style);
+  const l = layouts[type.code];
+  const name = (id: string) => l.rooms.find((r) => r.id === id)!.name;
+  const rooms = l.rooms
+    .map(
+      (r) =>
+        `the ${r.colorName} area is "${r.name}" (${roomArea(r).toFixed(1).replace(".", ",")} m², furnish with: ${l.notes[r.id]})`
+    )
+    .join("; ");
+  const doors = l.doors.map(([a, b]) => `${name(a)} to ${name(b)}`).join("; ");
+  const open = l.open.map(([a, b]) => `${name(a)} and ${name(b)}`).join("; ");
+  const seniors =
+    style.id === "senioren"
+      ? " Life-cycle proof: doors 90 cm wide, no thresholds, walk-in shower with grab bars, free turning circle of 150 cm in the bathroom."
+      : "";
   return [
-    `Generate a clean 2D architectural floor plan drawing (top-down orthographic view) of one single apartment.`,
-    `Apartment specifications: ${type.size} m² gross floor area, "${type.code}" unit in the residential development "${project.name}".`,
-    `Target audience and lifestyle: ${style.audience} (${style.short}, ${style.vibe}). ${layout}`,
-    `Drawing style: a modern architectural floor plan in the style of high-end real-estate brochures. Clean black line work on a warm off-white background (${style.bg}). Walls drawn as solid filled black strokes (~12 cm thick walls). Windows shown as thin double parallel lines breaking the wall. Doors shown with an arc indicating swing direction. Simple symbolic furniture (sofa, bed, dining table, kitchen counter, toilet, shower) drawn as line illustrations, NOT photorealistic. Subtle accent color "${style.accent}" used only for the floor of the living area or for a single highlight (e.g. balcony or terrace).`,
-    `Include clearly labelled rooms in Dutch (Woonkamer, Keuken, Slaapkamer 1, Slaapkamer 2 if applicable, Badkamer, Berging, Balkon/Terras). Use a clean sans-serif font for labels. Include a small "N" north arrow in one corner and an indicative scale bar at the bottom. Include the total floor area "${type.size} m²" as a heading at the top.`,
-    `Composition: the apartment plan is centred in the frame with a small margin. Orthographic top-down view, perfectly square to the page. NO 3D perspective, NO shadows, NO photographic textures. Pure technical line drawing.`,
-    `Negative constraints: NO photorealism, NO furniture renderings, NO people, NO multiple floors, NO site plan, NO building exterior, NO 3D isometric, NO false annotations, NO fake dimensions, NO arrows pointing nowhere.`,
+    `Redraw the attached schematic as a finished, professional 2D floor plan of one apartment (${type.size} m², type "${type.code}") for a high-end Dutch real-estate brochure.`,
+    `The schematic is binding. Keep every wall, room proportion, window and door position exactly where it is. The thick black outline is the outer wall, the blue bars are windows, the red bar is the front door, and the dashed pale-green rectangle above is the balcony (Balkon). Colours: ${rooms}.`,
+    `Door swings: draw a door with a swing arc between ${doors}. These pairs have no wall between them, only an open passage: ${open}. Draw no other doors.${seniors}`,
+    `Drawing style: warm off-white background (${style.bg}), walls as solid dark fills about 12 cm thick, windows as thin double lines in the wall, doors with an arc. Replace the colour coding with a very subtle floor tint; use the accent colour "${style.accent}" only for the living-room floor. Furniture as clean line symbols, not photographic.`,
+    `Labels in Dutch with the room name and its area in m², exactly as given in this prompt, in a clean sans-serif font. Heading above the plan: "${type.code} · ${type.size} m²". No north arrow, no scale bar, no dimensions.`,
+    `Orthographic top-down view, centred, with a small margin. NO 3D, NO shadows, NO people, NO extra rooms, NO changes to the layout, NO colour-coding left visible.`,
   ].join(" ");
 }
 
@@ -110,51 +123,4 @@ function describeInteriorDecor(style: StylePreset): string {
     default:
       return "A warm, lived-in Dutch apartment interior with natural materials.";
   }
-}
-
-function describeLayout(type: HousingType, style: StylePreset): string {
-  const small = type.size <= 35;
-  const compact = type.size > 35 && type.size <= 50;
-  const medium = type.size > 50 && type.size <= 65;
-  const large = type.size > 65;
-
-  let rooms: string;
-  if (small) {
-    rooms =
-      "Studio layout: one combined living/sleeping space, an open kitchen, a compact bathroom with shower and toilet, a small storage closet, and a French balcony.";
-  } else if (compact) {
-    rooms =
-      "One-bedroom apartment: living room with open kitchen, one separate bedroom, a bathroom with shower and toilet, a small storage closet, and a balcony.";
-  } else if (medium) {
-    rooms =
-      "Two-bedroom apartment: living room with kitchen, two bedrooms (one larger, one smaller), a bathroom with shower and toilet, a storage closet, and a balcony or terrace.";
-  } else if (large) {
-    rooms =
-      "Three-bedroom family apartment: spacious living room with open kitchen, three bedrooms, a bathroom with bathtub and a separate toilet, a storage/utility room, and a large balcony or terrace.";
-  } else {
-    rooms = "Standard apartment layout.";
-  }
-
-  const tweaks: string[] = [];
-  if (style.id === "senioren") {
-    tweaks.push(
-      "Levensloopbestendig: all rooms on one level, no thresholds, wide doors (~90 cm), bathroom dimensioned for wheelchair turning circle, walk-in shower with grab bars, lever door handles."
-    );
-  }
-  if (style.id === "duurzaam") {
-    tweaks.push(
-      "Sustainability features: a small mechanical ventilation closet, space for a heat-recovery unit, and an indicated PV inverter location."
-    );
-  }
-  if (style.id === "jong" && small) {
-    tweaks.push(
-      "Efficient micro-living layout with a loft bed alcove or fold-down workspace."
-    );
-  }
-  if (style.id === "stadswijk") {
-    tweaks.push(
-      "Refined urban layout: wide sliding doors to the balcony, kitchen island where space allows."
-    );
-  }
-  return tweaks.length ? `${rooms} ${tweaks.join(" ")}` : rooms;
 }

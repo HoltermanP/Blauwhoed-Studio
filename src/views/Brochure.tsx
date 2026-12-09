@@ -1,5 +1,7 @@
 import type { StylePreset } from "../data/styles";
 import { project } from "../data/project";
+import { layouts, roomArea } from "../data/layouts";
+import { copy as allCopy, describeType } from "../data/copy";
 import { GeneratedImage } from "../components/GeneratedImage";
 import { IndicativeNote } from "../components/IndicativeNote";
 import { textureCss } from "../lib/textures";
@@ -26,6 +28,7 @@ export function Brochure({
   const img = (i: number) => library.getImage(style.id, i);
   const plan = (code: string) => library.getFloor(style.id, code);
   const interior = (code: string) => library.getInterior(style.id, code);
+  const copy = allCopy[style.id];
   const aerialIdx = style.scenes.findIndex((s) => s.kind === "aerial");
 
   return (
@@ -88,7 +91,12 @@ export function Brochure({
               <p className="mt-5 text-[15px] leading-relaxed" style={{ color: style.muted }}>
                 {style.hero.sub}
               </p>
-              <ul className="mt-6 space-y-3">
+              {copy.story.map((t) => (
+                <p key={t} className="mt-4 text-[13.5px] leading-relaxed">
+                  {t}
+                </p>
+              ))}
+              <ul className="mt-6 space-y-2.5">
                 {style.bullets.map((b) => (
                   <li key={b} className="flex gap-3 text-[15px]">
                     <span
@@ -146,12 +154,15 @@ export function Brochure({
             <h3 className="font-display text-4xl mt-2 max-w-[70%] leading-tight">
               {style.scenes[2].text}
             </h3>
+            <p className="mt-4 max-w-[62%] text-[15px] leading-relaxed opacity-95">
+              {copy.living}
+            </p>
           </div>
         </div>
 
         {/* Spread 3: Programma */}
         <div className={pageBase} style={{ background: style.surface, color: style.ink }}>
-          <div className="relative h-full p-12 grid grid-cols-12 gap-6">
+          <div className="relative h-full p-12 grid grid-cols-12 grid-rows-[auto_1fr] gap-6">
             <div className="col-span-12">
               <div
                 className="text-xs uppercase tracking-[0.3em]"
@@ -162,6 +173,9 @@ export function Brochure({
               <h3 className="font-display text-3xl mt-2">
                 102 appartementen, vijf maten
               </h3>
+              <p className="mt-3 max-w-[85%] text-[14px] leading-relaxed" style={{ color: style.muted }}>
+                {copy.programme}
+              </p>
             </div>
             <div className="col-span-7 rounded-2xl overflow-hidden">
               <GeneratedImage
@@ -217,129 +231,119 @@ export function Brochure({
           </div>
         </div>
 
-        {/* Spread 3b: Woningtypes — plattegrond + interieur paren */}
-        <div className={pageBase} style={{ background: style.bg, color: style.ink }}>
-          <div className="relative h-full p-12 flex flex-col">
-            <div className="flex items-end justify-between">
-              <div
-                className="text-xs uppercase tracking-[0.3em]"
-                style={{ color: style.muted }}
-              >
-                03b · Woningtypes
-              </div>
-              <div className="text-xs" style={{ color: style.muted }}>
-                Plattegrond + interieur per type
-              </div>
-            </div>
-            <h3 className="font-display text-3xl mt-2 max-w-[70%]">
-              Vijf maten, ingericht voor {style.audience.toLowerCase()}
-            </h3>
-
-            <div className="mt-6 grid grid-cols-5 gap-3 flex-1">
-              {project.programme.map((p) => {
-                const pl = plan(p.code);
-                const it = interior(p.code);
-                return (
+        {/* Spread 3b: één pagina per woningtype, interieur en plattegrond groot */}
+        {project.programme.map((p, n) => {
+          const pl = plan(p.code);
+          const it = interior(p.code);
+          const rooms = layouts[p.code]?.rooms ?? [];
+          return (
+            <div
+              key={p.code}
+              className={pageBase}
+              style={{ background: style.bg, color: style.ink }}
+            >
+              <div className="relative h-full px-12 py-10 flex flex-col">
+                <div className="flex items-end justify-between">
                   <div
-                    key={p.code}
-                    className="rounded-xl overflow-hidden flex flex-col"
-                    style={{ background: style.surface }}
+                    className="text-xs uppercase tracking-[0.3em]"
+                    style={{ color: style.muted }}
                   >
-                    {/* Interior on top */}
-                    <button
-                      onClick={onOpenInteriors}
-                      className="relative w-full aspect-[4/3] grid place-items-center"
-                      style={{ background: style.surface }}
+                    03b · Woningtype {n + 1} van {project.programme.length}
+                  </div>
+                  <div className="text-xs" style={{ color: style.muted }}>
+                    {p.units} woningen in dit type
+                  </div>
+                </div>
+                <div className="mt-2 flex items-baseline justify-between">
+                  <h3 className="font-display text-4xl">{p.code}</h3>
+                  <div className="font-display text-3xl" style={{ color: style.accent }}>
+                    {p.size} m²
+                  </div>
+                </div>
+
+                <button
+                  onClick={onOpenInteriors}
+                  className="relative mt-4 w-full aspect-[3/2] overflow-hidden rounded-xl"
+                  style={{ background: style.surface }}
+                >
+                  {it ? (
+                    <>
+                      <img
+                        src={it.dataUrl}
+                        alt={`Interieur ${p.code}`}
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                      <IndicativeNote />
+                    </>
+                  ) : (
+                    <span
+                      className="absolute inset-0 grid place-items-center text-xs uppercase tracking-widest font-semibold"
+                      style={{ color: style.accent2 }}
                     >
-                      {it ? (
-                        <>
-                        <img
-                          src={it.dataUrl}
-                          alt=""
-                          className="h-full w-full object-cover"
-                        />
-                        <IndicativeNote />
-                        </>
-                      ) : (
-                        <span
-                          className="text-[11px] uppercase tracking-widest font-semibold px-2 py-1 rounded-md border"
-                          style={{
-                            color: style.accent2,
-                            borderColor: style.accent2,
-                          }}
-                        >
-                          Interieur
-                        </span>
-                      )}
-                    </button>
-                    {/* Plan below */}
-                    <button
-                      onClick={onOpenFloors}
-                      className="relative w-full aspect-square grid place-items-center border-t"
-                      style={{
-                        background: "white",
-                        borderColor: "rgba(0,0,0,0.06)",
-                      }}
-                    >
-                      {pl ? (
-                        <>
+                      Interieur nog te genereren
+                    </span>
+                  )}
+                </button>
+
+                <div className="mt-4 grid grid-cols-[1.35fr_1fr] gap-5 flex-1 min-h-0">
+                  <button
+                    onClick={onOpenFloors}
+                    className="relative rounded-xl overflow-hidden min-h-0"
+                    style={{ background: "white" }}
+                  >
+                    {pl ? (
+                      <>
                         <img
                           src={pl.dataUrl}
-                          alt=""
-                          className="max-h-full max-w-full object-contain"
+                          alt={`Plattegrond ${p.code}`}
+                          className="absolute inset-0 h-full w-full object-contain p-2"
                         />
                         <IndicativeNote />
-                        </>
-                      ) : (
-                        <span
-                          className="text-[11px] uppercase tracking-widest font-semibold px-2 py-1 rounded-md border"
-                          style={{
-                            color: style.accent,
-                            borderColor: style.accent,
-                          }}
-                        >
-                          Plattegrond
-                        </span>
-                      )}
-                    </button>
-                    <div
-                      className="px-3 py-2 flex items-center justify-between border-t"
-                      style={{ borderColor: "rgba(0,0,0,0.06)" }}
-                    >
-                      <div>
-                        <div className="font-semibold text-sm">{p.code}</div>
-                        <div className="text-[10px]" style={{ color: style.muted }}>
-                          {p.size} m²
-                        </div>
-                      </div>
-                      <div
-                        className="font-display text-xl"
+                      </>
+                    ) : (
+                      <span
+                        className="absolute inset-0 grid place-items-center text-xs uppercase tracking-widest font-semibold"
                         style={{ color: style.accent }}
                       >
-                        {p.units}
-                      </div>
+                        Plattegrond nog te genereren
+                      </span>
+                    )}
+                  </button>
+                  <div className="flex flex-col min-h-0">
+                    <p className="text-[12px] leading-snug">
+                      {describeType(p.code, p.size)}{" "}
+                      <span style={{ color: style.muted }}>{copy.typeLine}</span>
+                    </p>
+                    <div
+                      className="mt-3 text-[10px] uppercase tracking-[0.25em]"
+                      style={{ color: style.muted }}
+                    >
+                      Indeling
+                    </div>
+                    <ul className="mt-1.5 divide-y" style={{ borderColor: "rgba(0,0,0,0.08)" }}>
+                      {rooms.map((r) => (
+                        <li
+                          key={r.id}
+                          className="flex justify-between py-1 text-[13px]"
+                          style={{ borderColor: "rgba(0,0,0,0.08)" }}
+                        >
+                          <span>{r.name}</span>
+                          <span style={{ color: style.muted }}>
+                            {roomArea(r).toFixed(1).replace(".", ",")} m²
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-auto text-[10px] leading-snug" style={{ color: style.muted }}>
+                      Plattegrond en interieur zijn indicatief en niet maatvast. Er kunnen
+                      geen rechten aan worden ontleend.
                     </div>
                   </div>
-                );
-              })}
-            </div>
-
-            <div
-              className="mt-4 rounded-xl px-4 py-3 flex items-center justify-between text-sm"
-              style={{ background: style.ink, color: "white" }}
-            >
-              <div className="opacity-90">
-                Totaal{" "}
-                <span className="font-display text-base">102 appartementen</span>{" "}
-                over 5 typen, gemiddeld {(project.area_m2 / 102).toFixed(0)} m² bvo per
-                woning op kavelniveau.
-              </div>
-              <div className="text-[11px] opacity-70">
-                Plattegronden & interieurs zijn AI-gegenereerd — indicatief, niet maatvast.
+                </div>
               </div>
             </div>
-          </div>
-        </div>
+          );
+        })}
 
         {/* Spread 4: Sfeerimpressies grid (3-up large + 3-up small) */}
         <div className={pageBase} style={{ background: style.surface, color: style.ink }}>
@@ -358,6 +362,9 @@ export function Brochure({
             <h3 className="font-display text-3xl mt-2 max-w-[70%]">
               Hoe het hier elke dag voelt
             </h3>
+            <p className="mt-2 max-w-[80%] text-[13px] leading-relaxed" style={{ color: style.muted }}>
+              {copy.sfeer}
+            </p>
 
             <div className="mt-6 grid grid-cols-3 grid-rows-2 gap-3 flex-1">
               {style.scenes
@@ -400,8 +407,11 @@ export function Brochure({
               {project.developer} · ontwikkelt {project.name}
             </div>
             <h2 className="font-display text-5xl leading-tight mt-6 max-w-[80%]">
-              Een wijk die je niet alleen ontwerpt — maar samen bewoonbaar maakt.
+              {copy.closing.title}
             </h2>
+            <p className="mt-6 max-w-[70%] text-lg leading-relaxed opacity-85">
+              {copy.closing.text}
+            </p>
             <div className="mt-auto grid grid-cols-3 gap-8">
               <ContactBlock label="Projectteam" value="planontwikkeling@blauwhoed.nl" />
               <ContactBlock label="Locatie" value={project.location} />
