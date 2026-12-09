@@ -34,4 +34,8 @@ export type LibraryItem = {
   prompt: string;
   sourceName: string | null;
   sourceUrl: string | null;
+  imageAt: string | null;
 };
+
+export const libraryImageUrl = (i: Pick<LibraryItem, "id" | "imageAt">) =>
+  i.imageAt ? `/api/library/${i.id}/image?v=${new Date(i.imageAt).getTime()}` : null;

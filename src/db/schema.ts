@@ -104,6 +104,10 @@ export const libraryItems = pgTable(
     prompt: text("prompt").notNull().default(""),
     sourceName: text("source_name"),
     sourceUrl: text("source_url"),
+    /** Voorbeeldbeeld om op te kiezen; imageAt dient ook als versie voor de browsercache. */
+    imageMime: text("image_mime"),
+    imageData: bytea("image_data"),
+    imageAt: timestamp("image_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     deletedAt: timestamp("deleted_at", { withTimezone: true }),
   },

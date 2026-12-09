@@ -15,6 +15,13 @@
       "when": 1796847094716,
       "tag": "0001_cynical_miracleman",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796848403229,
+      "tag": "0002_green_warlock",
+      "breakpoints": true
     }
   ]
 }

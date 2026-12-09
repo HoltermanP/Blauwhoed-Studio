@@ -11,7 +11,7 @@ import {
   type PhaseId,
   type ViewId,
 } from "@/data/phases";
-import { api, type LibraryItem } from "@/lib/client/api";
+import { api, libraryImageUrl, type LibraryItem } from "@/lib/client/api";
 import { prepareDrawing, readDocumentText } from "@/lib/client/documents";
 import { BriefEditor } from "./BriefEditor";
 import { Notice, StudioNav, buttonClass, ghostButtonClass, inputClass } from "./StudioNav";
@@ -417,20 +417,22 @@ export function ProjectWorkspace({ projectId }: { projectId: string }) {
                   De bibliotheek is leeg. Laad de startset onder Bibliotheek.
                 </p>
               )}
-              <div className="mt-2 max-h-56 overflow-y-auto space-y-2 pr-1">
+              <div className="mt-2 max-h-[28rem] overflow-y-auto space-y-3 pr-1">
                 {categories.map((cat) => (
                   <div key={cat}>
                     <div className="text-[10px] uppercase tracking-widest text-ink/50">{cat}</div>
-                    <div className="mt-1 flex flex-wrap gap-1.5">
+                    <div className="mt-1 grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-5 gap-2">
                       {materials
                         .filter((m) => (m.category || "Overig") === cat)
                         .map((m) => {
                           const on = choices.materialIds.includes(m.id);
+                          const src = libraryImageUrl(m);
                           return (
                             <button
                               key={m.id}
                               type="button"
                               title={m.description}
+                              aria-pressed={on}
                               disabled={!on && choices.materialIds.length >= MAX_MATERIALS}
                               onClick={() =>
                                 set({
@@ -439,11 +441,27 @@ export function ProjectWorkspace({ projectId }: { projectId: string }) {
                                     : [...choices.materialIds, m.id],
                                 })
                               }
-                              className={`rounded-full px-2.5 py-1 text-xs border disabled:opacity-40 ${
-                                on ? "bg-moss text-white border-moss" : "bg-white border-black/15"
+                              className={`relative text-left rounded-lg overflow-hidden border-2 bg-white disabled:opacity-40 ${
+                                on ? "border-moss ring-2 ring-moss/30" : "border-black/10 hover:border-black/30"
                               }`}
                             >
-                              {m.name}
+                              {src ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img src={src} alt="" loading="lazy" className="w-full aspect-square object-cover" />
+                              ) : (
+                                <div className="w-full aspect-square bg-sand/60 grid place-items-center text-[10px] text-ink/40">
+                                  Geen beeld
+                                </div>
+                              )}
+                              {on && (
+                                <span className="absolute top-1.5 right-1.5 h-5 w-5 rounded-full bg-moss text-white text-xs grid place-items-center">
+                                  ✓
+                                </span>
+                              )}
+                              <span className="block px-1.5 py-1 text-[11px] leading-tight">
+                                {m.name}
+                                {m.supplier && <span className="block text-ink/50">{m.supplier}</span>}
+                              </span>
                             </button>
                           );
                         })}

@@ -136,9 +136,23 @@ export type LibraryInput = {
   sourceUrl?: string | null;
 };
 
+// Zonder de beelddata: die gaat via een eigen route.
+const libraryColumns = {
+  id: libraryItems.id,
+  kind: libraryItems.kind,
+  name: libraryItems.name,
+  category: libraryItems.category,
+  supplier: libraryItems.supplier,
+  description: libraryItems.description,
+  prompt: libraryItems.prompt,
+  sourceName: libraryItems.sourceName,
+  sourceUrl: libraryItems.sourceUrl,
+  imageAt: libraryItems.imageAt,
+};
+
 export async function listLibrary() {
   return getDb()
-    .select()
+    .select(libraryColumns)
     .from(libraryItems)
     .where(isNull(libraryItems.deletedAt))
     .orderBy(asc(libraryItems.kind), asc(libraryItems.category), asc(libraryItems.name));
@@ -146,7 +160,25 @@ export async function listLibrary() {
 
 export async function libraryByIds(ids: string[]) {
   if (ids.length === 0) return [];
-  return getDb().select().from(libraryItems).where(inArray(libraryItems.id, ids));
+  return getDb().select(libraryColumns).from(libraryItems).where(inArray(libraryItems.id, ids));
+}
+
+export async function readLibraryImage(id: string) {
+  const [row] = await getDb()
+    .select({ mime: libraryItems.imageMime, data: libraryItems.imageData })
+    .from(libraryItems)
+    .where(eq(libraryItems.id, id));
+  return row?.data && row.mime ? { mime: row.mime, data: row.data } : null;
+}
+
+/** Zet of wist (null) het voorbeeldbeeld; geeft de nieuwe versie terug. */
+export async function setLibraryImage(id: string, image: { mime: string; data: Buffer } | null) {
+  const imageAt = image ? new Date() : null;
+  await getDb()
+    .update(libraryItems)
+    .set({ imageMime: image?.mime ?? null, imageData: image?.data ?? null, imageAt })
+    .where(eq(libraryItems.id, id));
+  return imageAt;
 }
 
 /** Nieuw item, of bijwerken als het id is meegegeven. */

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { LIBRARY_KINDS, type LibraryKind } from "@/data/phases";
-import { api, type LibraryItem } from "@/lib/client/api";
+import { api, libraryImageUrl, type LibraryItem } from "@/lib/client/api";
 import { Notice, StudioNav, buttonClass, ghostButtonClass, inputClass } from "./StudioNav";
 
 type Draft = Partial<LibraryItem> & { kind: LibraryKind };
@@ -90,6 +90,55 @@ export function LibraryManager() {
     });
   };
 
+  const [progress, setProgress] = useState("");
+
+  /** Laat voor de genoemde items een voorbeeldbeeld maken, drie tegelijk. */
+  async function generateImages(targets: LibraryItem[]) {
+    setBusy(true);
+    setMessage(null);
+    const queue = [...targets];
+    let done = 0;
+    const failed: string[] = [];
+    setProgress(`0 van ${targets.length} beelden klaar…`);
+    await Promise.all(
+      Array.from({ length: Math.min(3, queue.length) }, async () => {
+        for (let item = queue.shift(); item; item = queue.shift()) {
+          const id = item.id;
+          try {
+            const out = await api<{ imageAt: string }>(`/api/library/${id}/image`, { method: "POST" });
+            setItems((all) => all?.map((i) => (i.id === id ? { ...i, imageAt: out.imageAt } : i)) ?? all);
+          } catch (e) {
+            failed.push(`${item.name}: ${(e as Error).message}`);
+          }
+          setProgress(`${++done} van ${targets.length} beelden klaar…`);
+        }
+      })
+    );
+    setProgress("");
+    setBusy(false);
+    setMessage(
+      failed.length
+        ? { kind: "error", text: `${failed.length} mislukt. ${failed[0]}` }
+        : { kind: "ok", text: `${targets.length} ${targets.length === 1 ? "beeld" : "beelden"} gemaakt.` }
+    );
+  }
+
+  const uploadImage = (item: LibraryItem, file: File | undefined) => {
+    if (!file) return;
+    if (file.size > 4_000_000) {
+      setMessage({ kind: "error", text: "Het beeld is groter dan 4 MB. Verklein het eerst." });
+      return;
+    }
+    run(async () => {
+      const form = new FormData();
+      form.append("file", file);
+      await api(`/api/library/${item.id}/image`, { method: "POST", body: form });
+      return `Beeld bij "${item.name}" vervangen.`;
+    });
+  };
+
+  const missing = (items ?? []).filter((i) => i.kind === kind && !i.imageAt);
+
   const count = (k: string) => (items ?? []).filter((i) => i.kind === k).length;
 
   return (
@@ -107,6 +156,11 @@ export function LibraryManager() {
             <button className={ghostButtonClass} onClick={seed} disabled={busy}>
               Startset laden
             </button>
+            {missing.length > 0 && (
+              <button className={ghostButtonClass} onClick={() => generateImages(missing)} disabled={busy}>
+                Ontbrekende beelden maken ({missing.length})
+              </button>
+            )}
             <button className={buttonClass} onClick={() => setDraft({ kind })} disabled={busy}>
               Nieuw item
             </button>
@@ -133,6 +187,11 @@ export function LibraryManager() {
           />
         </div>
 
+        {progress && (
+          <div className="mt-4">
+            <Notice kind="warn">{progress}</Notice>
+          </div>
+        )}
         {message && (
           <div className="mt-4">
             <Notice kind={message.kind}>{message.text}</Notice>
@@ -185,14 +244,38 @@ export function LibraryManager() {
             </p>
           )}
           {shown.map((i) => (
-            <article key={i.id} className="rounded-xl bg-white border border-black/10 p-4 flex flex-col">
+            <article key={i.id} className="rounded-xl bg-white border border-black/10 overflow-hidden flex flex-col">
+              {libraryImageUrl(i) ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={libraryImageUrl(i)!} alt="" loading="lazy" className="w-full aspect-[16/9] object-cover" />
+              ) : (
+                <div className="w-full aspect-[16/9] bg-sand/60 grid place-items-center text-xs text-ink/40">
+                  Nog geen beeld
+                </div>
+              )}
+              <div className="p-4 flex flex-col flex-1">
               <div className="text-[10px] uppercase tracking-widest text-ink/50">
                 {[i.category, i.supplier].filter(Boolean).join(" · ")}
               </div>
               <h3 className="font-display text-lg mt-0.5">{i.name}</h3>
               <p className="text-sm text-ink/70 mt-1">{i.description}</p>
               <p className="text-xs text-ink/50 mt-2 italic">{i.prompt}</p>
-              <div className="mt-auto pt-3 flex items-center gap-3 text-xs">
+              <div className="mt-auto pt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                <button className="underline" onClick={() => generateImages([i])} disabled={busy}>
+                  {i.imageAt ? "Nieuw beeld maken" : "Beeld maken"}
+                </button>
+                <label className="underline cursor-pointer">
+                  Eigen beeld
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    className="hidden"
+                    onChange={(e) => {
+                      uploadImage(i, e.target.files?.[0]);
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
                 {i.sourceUrl && (
                   <a href={i.sourceUrl} target="_blank" rel="noreferrer" className="underline text-ink/60">
                     {i.sourceName || "Bron"}
@@ -210,6 +293,7 @@ export function LibraryManager() {
                 <button className="underline text-red-700" onClick={() => remove(i)} disabled={busy}>
                   Verwijderen
                 </button>
+              </div>
               </div>
             </article>
           ))}
